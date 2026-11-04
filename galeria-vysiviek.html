@@ -1199,7 +1199,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="galeria-babik.html">Krojované bábiky</a>
       </div>
     </li>
-    <li><a href="mapa-spomienok.html" id="nav-mapa">Mapa spomienok</a></li>
+    <li><a href="mapa-spomienok.html" id="nav-mapa">Mapa výšiviek</a></li>
     <li><a href="blog.html" id="nav-blog">Blog</a></li>
     <li><a href="spojme-sa.html" id="nav-spojme">Kontakt</a></li>
     <li class="nav-lang-item"><a href="en/galeria-vysiviek.html" lang="en" hreflang="en" class="nav-lang-link">EN — English version</a></li>
@@ -2004,7 +2004,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <li><a href="galeria-vysiviek.html">Vzorkovník výšiviek</a></li>
         <li><a href="galeria-ludove.html">Ľudové výšivky a odev</a></li>
         <li><a href="galeria-babik.html">Krojované bábiky</a></li>
-        <li><a href="mapa-spomienok.html">Mapa spomienok</a></li>
+        <li><a href="mapa-spomienok.html">Mapa výšiviek</a></li>
         <li><a href="spojme-sa.html">Spojme sa</a></li>
       </ul>
     </div>
@@ -2429,6 +2429,15 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
     if (photoLightbox.classList.contains('open') && e.key === 'Escape') closePhotoLightbox();
   });
 
+  /* ─── Hlboký odkaz z Mapy spomienok: #kus-<index> ─── */
+  window.addEventListener('load', function () {
+    var m = /^#kus-(\d+)$/.exec(location.hash);
+    if (!m) return;
+    var card = document.querySelector('.emb-card[data-index="' + m[1] + '"]');
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    setTimeout(function () { openPanel(card); }, 350);
+  });
 })();
 </script>
 <!-- GDPR Modal -->
@@ -2440,9 +2449,8 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
     <p>Táto stránka je nekomerčný informačný web vytvorený vo voľnom čase. Nevznikajú z nej žiadne obchodné záväzky.</p>
     <p><strong>Kontaktný formulár:</strong> Ak mi napíšete prostredníctvom kontaktného formulára, spracúvam tieto údaje: meno, e-mailová adresa a text správy. Slúžia výlučne na to, aby som vám mohla odpovedať. Správu technicky spracúva Formspree, Inc. (USA) ako sprostredkovateľ. Údaje nie sú využívané na iné účely a po vybavení komunikácie ich vymažem.</p>
     <p><strong>Newsletter:</strong> Ak sa prihlásite na odber newslettera, uchovávam vašu e-mailovú adresu výlučne na zasielanie noviniek o obsahu tejto stránky. Odber môžete kedykoľvek zrušiť e-mailom na senselovaanna@gmail.com. Adresy sú spracúvané cez Formspree, Inc. (USA).</p>
-    <p><strong>Mapa spomienok:</strong> Ak odošlete príbeh predka, spracúvam tieto údaje: meno a priezvisko predka, text príbehu, vaše meno, priezvisko a prípadne e-mail a fotografiu. Tieto údaje sú uložené v databáze Supabase (USA) a zobrazené verejne na mape. Ak ste udelili súhlas, príbeh a fotografia môžu byť zdieľané na Facebooku a Instagrame. Tento súhlas môžete kedykoľvek odvolať na senselovaanna@gmail.com.</p>
     <p><strong>Vaše práva:</strong> Máte právo požiadať o prístup k svojim údajom, ich opravu alebo vymazanie. Stačí napísať na vyššie uvedený e-mail.</p>
-    <p><strong>Cookies:</strong> Web nepoužíva sledovacie ani analytické cookies; lišta súhlasu s cookies preto nie je potrebná. Formuláre spracúva Formspree a príbehy ukladá Supabase; obaja poskytovatelia môžu používať technické cookies nevyhnutné na fungovanie svojich služieb. Písma sú hostované priamo na tomto serveri.</p>
+    <p><strong>Cookies:</strong> Web nepoužíva sledovacie ani analytické cookies; lišta súhlasu s cookies preto nie je potrebná. Formuláre spracúva Formspree, ktorý môže používať technické cookies nevyhnutné na fungovanie svojej služby. Písma sú hostované priamo na tomto serveri.</p>
   </div>
 </div>
 <script>
