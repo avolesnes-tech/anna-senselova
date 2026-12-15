@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ako Lipa rástla na stránkach Živeny — Lipa — Anna Šenšelová</title>
+<meta name="description" content="Prvé roky Lipy číslo po čísle v dobovej Živene: od výzvy slovenským ženám cez stretnutie Anny Šenšelovej so žandárom až po vojnové roky, keď dopyt po slovenských výšivkách nečakane vzrástol.">
+<meta property="og:title" content="Ako Lipa rástla na stránkach Živeny">
+<meta property="og:description" content="Prvé roky Lipy číslo po čísle v dobovej Živene: od výzvy slovenským ženám cez stretnutie Anny Šenšelovej so žandárom až po vojnové roky, keď dopyt po slovenských výšivkách nečakane vzrástol.">
+<meta property="og:image" content="https://mapaspomienok.sk/lipa_obrazok.jpg">
+<meta property="og:type" content="article">
+<link rel="preload" href="assets/motiv-ludovy.svg" as="image" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+
+:root {
+  --max-prose: 680px;
+  --transition-base: 0.3s ease;
+}
+
+body { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.8; overflow-x: hidden; }
+
+/* READING PROGRESS */
+.reading-progress {
+  position: fixed; top: var(--nav-height); left: 0; width: 0%; height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  z-index: 9997; transition: width 0.1s linear; pointer-events: none;
+}
+
+/* HERO */
+.article-hero {
+  padding: calc(var(--nav-height) + 5rem) 2rem 4rem;
+  background: var(--section-alt);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.article-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(196,30,58,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(212,175,55,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.article-hero-inner {
+  position: relative; z-index: 1;
+  max-width: var(--max-prose);
+  margin: 0 auto;
+}
+.blog-back {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  transition: color var(--transition-base);
+  opacity: 0.75;
+}
+.blog-back:hover { color: var(--red); opacity: 1; }
+.article-category {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.article-hero h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  color: var(--red);
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+.article-meta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(107,80,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.article-meta-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(107,80,0,0.25);
+  display: inline-block;
+}
+
+/* ARTICLE BODY */
+.article-body {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 4rem 2rem 5rem;
+}
+
+.article-body p {
+  color: #2e2e2e;
+  margin-bottom: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+@keyframes dropcapIn {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.article-body p:first-child::first-letter {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 4.2rem;
+  color: var(--red);
+  float: left;
+  line-height: 0.75;
+  margin: 0.1em 0.08em 0 0;
+  animation: dropcapIn 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-body p:first-child::first-letter { animation: none; }
+}
+
+.article-body em {
+  font-style: italic;
+  color: rgba(107,80,0,0.85);
+}
+
+.article-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  opacity: 0.35;
+}
+.article-divider::before,
+.article-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.article-divider::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.article-pull-quote {
+  border-left: 3px solid var(--red);
+  padding: 1rem 1.5rem;
+  margin: 2.5rem 0;
+  background: rgba(196,30,58,0.04);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  color: #252525;
+  line-height: 1.75;
+}
+
+.article-pull-quote cite { display: block; margin-top: 0.6rem; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; font-style: normal; color: var(--gold-dark); }
+.article-body p.article-zdroje { font-size: 0.92rem; line-height: 1.6; color: #5A5A5A; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid rgba(212,175,55,0.3); }
+.article-figure figcaption a { color: var(--red); }
+
+/* ARTICLE FIGURE — shutter reveal */
+.article-figure {
+  margin: 2.8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.article-figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 0%, rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.08) 60%, transparent 100%);
+  transform: translateX(-102%);
+  z-index: 3;
+  pointer-events: none;
+}
+.article-figure.shutter-in::after {
+  transform: translateX(0);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.article-figure.shutter-out::after {
+  transform: translateX(102%);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1) 0.08s;
+}
+.article-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  border-top: 3px solid var(--red);
+  transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.article-figure.shutter-out img {
+  transform: scale(1.0);
+}
+@media (hover: hover) {
+  .article-figure:hover img {
+    transform: scale(1.025) translateY(-3px);
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+.article-figure figcaption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  color: #5A5A5A;
+  line-height: 1.55;
+  margin-top: 0.6rem;
+  padding-left: 0.2rem;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.55s ease 0.85s, transform 0.55s ease 0.85s;
+}
+.article-figure.shutter-out figcaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-figure::after { display: none; }
+  .article-figure img { transform: none !important; transition: none !important; }
+  .article-figure figcaption { opacity: 1; transform: none; transition: none; }
+}
+
+/* SHARE / NAV */
+.article-footer-nav {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  padding-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.article-footer-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  transition: color var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.article-footer-nav a:hover { color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+section[id], div[id] { scroll-margin-top: 72px; }
+
+</style>
+<link rel="canonical" href="https://www.mapaspomienok.sk/lipa-v-zivene.html">
+<!-- Google Analytics 4 -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wait_for_update':500});
+(function(){try{var c=localStorage.getItem('mapa_cookie_consent');if(c==='granted')gtag('consent','update',{'analytics_storage':'granted'});}catch(e){}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9CQBEXP5LQ"></script>
+<script>gtag('js',new Date());gtag('config','G-9CQBEXP5LQ',{'anonymize_ip':true});</script>
+</head>
+<body class="ornaments-always">
+<div class="side-ornament side-ornament--left"  aria-hidden="true"></div>
+<div class="side-ornament side-ornament--right" aria-hidden="true"></div>
+
+<a href="#main-content" class="skip-link">Preskočiť na obsah</a>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Mapa Spomienok – domov">
+    <picture>
+      <source srcset="assets/logo-nav-v2.webp" type="image/webp">
+      <img src="assets/logo-nav-v2.webp" alt="Mapa Spomienok" width="216" height="44" loading="eager" decoding="async">
+    </picture>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Otvoriť menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="nav-menu">
+    <li>
+      <a href="index.html#pribeh" id="nav-pribeh">Príbeh ▾</a>
+      <div class="dropdown" id="dd-pribeh">
+        <span class="dropdown-label">Príbeh</span>
+        <a href="anna-senselova.html">Anna Šenšelová</a>
+        <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
+        <a href="lipa.html">Lipa</a>
+        <a href="zivena.html">Živena</a>
+      </div>
+    </li>
+    <li>
+      <a href="index.html#galeria-vysiviek" id="nav-galeria">Galéria ▾</a>
+      <div class="dropdown" id="dd-galeria">
+        <span class="dropdown-label">Galéria</span>
+        <a href="galeria-vysiviek.html">Vzorkovník výšiviek Anny Šenšelovej</a>
+        <a href="galeria-ludove.html">Iné ľudové výšivky a odev</a>
+        <a href="galeria-babik.html">Krojované bábiky</a>
+      </div>
+    </li>
+    <li><a href="mapa-spomienok.html" id="nav-mapa">Mapa výšiviek</a></li>
+    <li><a href="blog.html" id="nav-blog">Blog</a></li>
+    <li><a href="spojme-sa.html" id="nav-spojme">Kontakt</a></li>
+    <li class="nav-lang-item"><a href="en/lipa.html" lang="en" hreflang="en" class="nav-lang-link">EN — English version</a></li>
+  </ul>
+  <div class="lang-switch" aria-label="Jazyková verzia">
+    <span class="lang-current" aria-current="true">SK</span>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <a href="en/lipa.html" class="lang-link" lang="en" hreflang="en">EN</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="article-hero" id="main-content">
+  <div class="article-hero-inner">
+    <a href="lipa.html" class="blog-back">← Späť na Lipu</a>
+    <span class="article-category">Lipa</span>
+    <h1>Ako Lipa rástla na stránkach Živeny</h1>
+    <div class="article-meta">
+      <span>Anna Lockwoodová</span>
+      <span class="article-meta-dot"></span>
+      <span>December 2026</span>
+      <span class="article-meta-dot"></span>
+      <span>10 min čítania</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+
+  <p>Keď som v digitálnej knižnici otvorila prvý ročník časopisu Živena z roku 1910, začal sa mi číslo po čísle odvíjať príbeh Lipy. Nie je to spätné rozprávanie niekoho, kto už vie, ako to celé dopadlo; sú to správy písané priamo uprostred diania, s nádejou, s obavami a občas aj s poriadnou dávkou trpkosti. A medzi nimi sa objavuje aj meno mojej pratety Anny Šenšelovej.</p>
+
+  <p>Hneď v prvom čísle sa slovenským ženám prihovára Elena Maróthy-Šoltésová. Spomína na veľkú martinskú výstavu výšiviek z roku 1887 a otvorene priznáva, že obchodnú stránku veci vtedy Slováci nevedeli využiť; ich výšivky sa medzitým predávali do cudziny pod menom uhorských alebo staronemeckých. Navrhuje preto založiť účastinnú spoločnosť a vysvetľuje, prečo sa do toho majú pustiť práve ženy:</p>
+
+  <div class="article-pull-quote">
+    „… výšivky sú dielom ženským. Vytvorila ich ženská k okrášľovaniu všetkých vecí namerená myseľ; v skutok previedly ich dovedné a pilné ruky ženské …“
+    <cite>Elena Maróthy-Šoltésová, Živena, 1910, č. 1</cite>
+  </div>
+
+  <p>Pod prospekt budúcej spoločnosti sa 26. decembra 1909 podpísal spolok Živena a dvadsaťdeväť žien. Základný kapitál mal byť 25 000 korún, rozdelený na tisíc účastín po 25 korún; cenu určili zámerne takú nízku, aby sa mohli zapojiť aj chudobnejšie ženy. V správe z výborového zasadnutia Živeny z 12. decembra 1909 som našla aj vetu, pri ktorej som sa musela zastaviť: slečne Anne Šenšelovej, ktorá odišla do Prahy na štúdiá, aby sa pripravila na obchodné zavádzanie výšivkárstva, udelil výbor podporu 100 korún. Nová spoločnosť ešte v prospekte nemala ani meno a moja prateta sa na túto prácu už pripravovala.</p>
+
+  <p>Ustanovujúce valné zhromaždenie sa konalo 3. augusta 1910 v Martine. Živena už novú spoločnosť volá Lipa a predstavuje jej prvé vedenie: na čele stála Elena Maróthy-Šoltésová, zastupovali ju Anna Rolková a Margita Pauliny-Tóthová, účtovníčkou a tajomníčkou sa stala Anna Šenšelová a pokladníkom Fedor Jesenský. Na jeseň už Lipa hľadala po slovenských krajoch vyšívačky, ktoré si samy hovorili „švajky“, a vyslala za nimi svoju úradníčku, slečnu Annu Šenšelovú, aby sa s nimi zoznámila, dala im potrebné pokyny a zistila, kde ktorá technika prevláda.</p>
+
+  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
+
+  <p>Od 1. marca 1911 mala Lipa vlastné priestory v dome Gustáva Šimku blízko martinského námestia a Živena nadšene vymenúva, čo všetko sa v nich dá vidieť: detské čepčeky a šatočky, tylové a batistové blúzky, divadelné čepce, slnečníky, záclony, posteľné súpravy aj kúsky do výbavy pre nevesty. Zastúpené boli výšivky z Prešporskej, Nitrianskej, Zvolenskej, Hontianskej, Tekovskej aj Trenčianskej stolice; akoby sa na jednom mieste zišla mapa slovenských výšiviek.</p>
+
+  <p>Prekvapili ma aj čísla. V prvom obchodnom roku predala Lipa tovar za vyše 12 368 korún, v druhom už za 27 131 korún, teda viac než dvojnásobok. Pracovníčkam vtedy vyplatila 22 211 korún. Účastinárom dividendu nedala; valné zhromaždenie v auguste 1912 rozhodlo, že peniaze radšej poslúžia ďalšiemu rozvoju. Jeden z účastinárov vtedy napísal, že Lipa patrí k tým málo slovenským podnikom, ktoré dávajú ľudu „nielen slová, ale i skutočný chlieb“.</p>
+
+  <p>Za týmito číslami boli aj dlhé cesty. V tej istej správe sa píše, že tajomníčka spolku, teda Anna, prešla cez zimné mesiace šesť stolíc od Prešporskej až po Novohradskú a zavítala aj do Šariša. Že to nebývali iba príjemné výlety, ukazuje jej vlastné rozprávanie zo začiatku roka 1913, keď sa na cestu vybrali dve „slečny z Lipy“. Na trnavskej stanici sa rozprávali po slovensky, čím vzbudili pozornosť žandára; a keďže pri sebe nemali žiadne preukazy, odviezol ich na pohraničnú políciu do Skalice. Vypočúvali každú osobitne, prezreli im kabelky a podozrievali ich, že cestovanie je len zámienka a ony sú v skutočnosti národnostné agitátorky. Pustili ich až na druhý deň popoludní.</p>
+
+  <div class="article-pull-quote">
+    „Až som sa im veru z chuti zasmiala, že si ma len tak obzreli. Teda, hľa, akí sme my vtáci!“
+    <cite>Anna Šenšelová (A. Š.), Živena, 1913, č. 2</cite>
+  </div>
+
+  <p>Pod rozprávaním sú iba iniciálky A. Š.; patria Anne Šenšelovej, tajomníčke Lipy a mojej pratete. V ostatných správach sa o nej iba píše; tu ju zrazu počujem hovoriť, s humorom a s odvahou.</p>
+
+  <p>O Lipe sa medzitým hovorilo čoraz ďalej. Pražský časopis Ženský svět vyzdvihol, že chce cudzinu presvedčiť, že tieto umelecké predmety sú dielom slovenských rúk; z výstav v Košiciach a v Miškovci si priniesla strieborné medaily. V roku 1913 vystavovala vo Viedni aj v českých mestách a len v Jaroměři si slovenské výšivky za tri dni prišlo pozrieť do 1 600 ľudí. Pre Český ples vo Viedni dodala tristo rovnakých vyšívaných vejárikov; Živena s humorom opisuje, koľko urgovania to stálo, lebo jedna vyšívačka práve dokopala repu a inej chýbal hodváb.</p>
+
+  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
+
+  <p>Potom prišla vojna. V obchodnom roku 1914/15 klesol predaj z 37 000 na približne 15 000 korún a za prácu vyplatila Lipa necelých 5 000 korún, kým rok predtým vyše 23 000. Odberateľov ubudlo a v strate bol aj časopis Živena, ktorý Lipa od roku 1913 vydávala a nechcela ho nechať zaniknúť.</p>
+
+  <p>Najviac ma však prekvapila rubrika, ktorú mala Lipa v Živene. Pred vojnou v nej radila, čo sa nosí; v auguste 1914 už píše, že samo slovo móda teraz uráža každú ľudskú dušu, a vyzýva ženy, aby pomáhali rodinám vojakov. V ďalších číslach si doberá panie, pre ktoré je ošetrovanie ranených iba novou módou, radí, ako zo starého prešiť deťom šaty do školy, a pred Vianocami prosí tých, čo majú všetkého dosť, aby sa podelili. V roku 1915 pribudla aj kuchyňa: kaša na niekoľko spôsobov, mladá žihľava pripravená ako špenát a prosba, či niektorá gazdiná nevie upiecť chutný chlieb z kukuričnej múky. O výšivkách tu niekedy niet ani slova; je to skôr obraz toho, čím ženy vtedy naozaj žili.</p>
+
+  <p>O to zaujímavejšie je, čo prišlo potom. V polovici roka 1916 rubrika hlási, že po ročnej stagnácii kupujúcich stále pribúda a pestro vyšívané blúzky a šaty idú na odbyt tak, že Lipa nestačí dopytu a zákazníčky jej to vyčítajú. Prečo práve uprostred vojny? Živena ukazuje hneď viacero dôvodov. Tým prvým bola nová túha po vlastnom štýle. Viedeň i Pešť sa chceli odpútať od parížskej a londýnskej módy, o vlastnú sa usilovali aj Nemky a Češky; a rubrika Lipy k tomu Slovenky vyzývala už v októbri 1914:</p>
+
+  <div class="article-pull-quote">
+    „… bolo by už raz na čase, aby sme sa i my prebudily a tvorily si svoju módu, zdobily sa len tým, čo je naše …“
+    <cite>Rubrika Lipa, Živena, 1914, č. 10</cite>
+  </div>
+
+  <p>Druhým dôvodom boli výstavy. Na jar 1915 pripravili české dámy v Prahe výstavu krojov, ktorá mala dostať ľudové motívy do moderného obliekania, a vďaka Lujze Hálekovej na nej nechýbala ani Lipa. Jej práce chválili za jemnosť, presnosť a prekvapivo aj za nízku cenu; o niekoľko týždňov už Živena píše, že mladé Pražanky nosia šaty podľa čičmianskeho kroja. Výšivky potom chodili z výstavky na výstavku. V Žiline sa tešili veľkému odbytu a v Liptovskom Mikuláši mala v roku 1916 veľká časť z nich hneď v prvý deň ceduľku, že je predaná.</p>
+
+  <figure class="article-figure">
+    <img src="zivena-mapa/vystavka-liptovsky-mikulas-1916.webp" alt="Výstavka Lipy v Liptovskom Mikuláši" width="1092" height="522" loading="lazy" decoding="async">
+    <figcaption>Výstavka Lipy v Liptovskom Mikuláši. Živena, 1916, č. 7-8, s. 160. <a href="https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:3412b480-49d3-48b1-983e-3d701b023b18" target="_blank" rel="noopener noreferrer">Sken v digitálnej knižnici SNK</a></figcaption>
+  </figure>
+
+  <p>V obchodnom roku 1916/17 tak Lipa predala tovar za vyše 43 000 korún, najviac vo svojej dovtedajšej histórii, a za výšivky vyplatila 30 319 korún, šesťkrát viac než dva roky predtým. Za časťou tohto rastu bola zrejme aj drahota; cverny, ktoré predtým stáli 15 grajciarov, stáli v roku 1916 celú zlatku. Chýbala bavlna aj látky a mnohé vyšívačky radšej odchádzali za lepšie platenou prácou. V roku 1918 sa už materiál nedal takmer kúpiť a výšivky sa nesmeli vyvážať za hranice Uhorska. Elena Maróthy-Šoltésová to vtedy zhrnula triezvo: vojna umožnila Lipe väčšie zisky, no priniesla jej aj ťažkosti, s ktorými sa musela boriť.</p>
+
+  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
+
+  <figure class="article-figure">
+    <img src="zivena-mapa/stvorce-slatinska-vysivka-1914.webp" alt="Štvorce so slatinskou výšivkou" width="676" height="700" loading="lazy" decoding="async">
+    <figcaption>Štvorce so slatinskou výšivkou. Živena, 1914, č. 2, s. 62. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:870f78f1-4925-4e61-be8c-d1b26e86af03" target="_blank" rel="noopener noreferrer">Sken v digitálnej knižnici SNK</a></figcaption>
+  </figure>
+
+  <p>Pri pohľade na staré fotografie s ukážkami prác Lipy ma neprestáva udivovať mravenčia práca žien, ktoré boli obyčajné sedliačky, a predsa dokázali zrobenými rukami vytvoriť také precízne a dokonalé umelecké diela. Preto obdivujem aj celý obchodný koncept Lipy. Z každého jej výrobku, z každého článku v Živene aj z každého strategického kroku, ktorý počas svojho fungovania urobila, cítiť, že v strede všetkého je slovenská žena a jej práca, trpezlivosť, láska a talent. Ich výsledkom sú tieto úchvatné diela.</p>
+
+  <p class="article-zdroje">Zdroje: Živena, roč. 1 (1910), č. 1, 8 a 11; roč. 2 (1911), č. 3, 7/8 a 10/11; roč. 3 (1912), č. 8; roč. 4 (1913), č. 2 a 11; roč. 5 (1914), č. 1 a 8 až 12; roč. 6 (1915), č. 1 až 10; roč. 7 (1916), č. 1, 5/6, 7/8 a 9; roč. 8 (1917), č. 4/6; roč. 9 (1918), č. 7 a 8. Digitálna knižnica SNK, dikda.snk.sk.</p>
+
+</article>
+
+<nav class="article-footer-nav" aria-label="Navigácia článku">
+  <a href="lipa.html">← Príbeh Lipy</a>
+  <a href="mapa-spomienok.html">Mapa výšiviek →</a>
+</nav>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-col-title">Príbeh</p>
+      <ul class="footer-links">
+        <li><a href="anna-senselova.html">Anna Šenšelová</a></li>
+        <li><a href="anna-lockwoodova.html">Anna Lockwoodová</a></li>
+        <li><a href="lipa.html">Lipa</a></li>
+        <li><a href="zivena.html">Živena</a></li>
+      </ul>
+    </div>
+    <div class="footer-col-center">
+      <div class="footer-name">Anna Šenšelová</div>
+      <svg viewBox="0 0 180 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:180px; display:block; margin:0 auto 0.8rem; opacity:0.3;">
+        <line x1="0" y1="15" x2="180" y2="15" stroke="#D4AF37" stroke-width="0.7"/>
+        <circle cx="90" cy="15" r="5" fill="none" stroke="#D4AF37" stroke-width="1"/>
+        <circle cx="60" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="120" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="30" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+        <circle cx="150" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+      </svg>
+      <p class="footer-tagline">Vytvorené s láskou a úctou k predošlým generáciám.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61589073868829" target="_blank" rel="noopener noreferrer" aria-label="Mapa spomienok na Facebooku">Facebook</a>
+        <span class="footer-social-sep">·</span>
+        <a href="https://www.instagram.com/mapa_spomienok?utm_source=qr&igsh=MWNubXJqazdpeGR6ZA==" target="_blank" rel="noopener noreferrer" aria-label="Mapa spomienok na Instagrame">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Galéria & Mapa</p>
+      <ul class="footer-links">
+        <li><a href="galeria-vysiviek.html">Vzorkovník výšiviek</a></li>
+        <li><a href="galeria-ludove.html">Ľudové výšivky a odev</a></li>
+        <li><a href="galeria-babik.html">Krojované bábiky</a></li>
+        <li><a href="mapa-spomienok.html">Mapa výšiviek</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="spojme-sa.html">Spojme sa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:inherit;opacity:0.7;text-decoration:none;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">senselovaanna@gmail.com</a></p>
+  <p style="margin-top:0.5rem;"><button class="footer-gdpr-link" onclick="document.getElementById('gdpr-modal').classList.add('open')">Ochrana osobných údajov</button></p>
+  <p class="footer-disclaimer">Zbierka výšiviek, bábik a pozostalosti po rodine Šenšelovcov nie je mojím osobným vlastníctvom — je dedičstvom celej rodiny. Výšivky, bábiky ani kroje nie sú na predaj.</p>
+</footer>
+
+<script>
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('nav-menu');
+    if (!hamburger || !navMenu) return;
+    function isMobile() { return window.innerWidth <= 768; }
+    function closeAllDropdowns() { navMenu.querySelectorAll('.dropdown').forEach(function(d) { d.classList.remove('open','dropdown-open'); }); }
+    function closeMenu() { navMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); closeAllDropdowns(); }
+    hamburger.addEventListener('click', function() { var isOpen = navMenu.classList.toggle('open'); hamburger.classList.toggle('open', isOpen); hamburger.setAttribute('aria-expanded', String(isOpen)); });
+    navMenu.querySelectorAll('li > a').forEach(function(link) {
+      link.addEventListener('click', function(e) { var li = this.closest('li'); var dd = li.querySelector('.dropdown'); if (dd && isMobile()) { e.preventDefault(); dd.classList.toggle('open'); navMenu.querySelectorAll('.dropdown.open').forEach(function(d) { if (d !== dd) d.classList.remove('open'); }); } else if (!dd) { closeMenu(); } });
+    });
+    navMenu.querySelectorAll('.dropdown a').forEach(function(a) { a.addEventListener('click', function() { closeMenu(); }); });
+    navMenu.querySelectorAll('li').forEach(function(li) { var dd = li.querySelector('.dropdown'); if (!dd) return; var timer; li.addEventListener('mouseenter', function() { if (isMobile()) return; clearTimeout(timer); dd.classList.add('dropdown-open'); }); li.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); dd.addEventListener('mouseenter', function() { clearTimeout(timer); }); dd.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); });
+    document.addEventListener('click', function(e) { if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu(); });
+    window.addEventListener('resize', function() { if (!isMobile()) { closeMenu(); closeAllDropdowns(); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path || href === 'lipa.html') a.classList.add('active'); });
+  })();
+
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || link.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(function() { window.location.href = href; }, 340);
+  });
+  window.addEventListener('pageshow', function(e) { if (e.persisted) { document.body.classList.remove('page-leaving'); } });
+
+
+  (function() {
+    var bar = document.getElementById('readingProgress');
+    if (!bar) return;
+    function upd() { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h > 0 ? Math.min(window.scrollY/h*100,100) : 0) + '%'; }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  })();
+</script>
+
+<!-- GDPR Modal -->
+<div class="gdpr-overlay" id="gdpr-modal" role="dialog" aria-modal="true" aria-labelledby="gdpr-title">
+  <div class="gdpr-box">
+    <button class="gdpr-close" onclick="document.getElementById('gdpr-modal').classList.remove('open')" aria-label="Zavrieť">✕</button>
+    <h2 id="gdpr-title">Ochrana osobných údajov</h2>
+    <p><strong>Prevádzkovateľ webu:</strong> Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:var(--red);">senselovaanna@gmail.com</a></p>
+    <p>Táto stránka je nekomerčný informačný web vytvorený vo voľnom čase. Nevznikajú z nej žiadne obchodné záväzky.</p>
+    <p><strong>Kontaktný formulár:</strong> Ak mi napíšete prostredníctvom kontaktného formulára, spracúvam tieto údaje: meno, e-mailová adresa a text správy. Slúžia výlučne na to, aby som vám mohla odpovedať. Správu technicky spracúva Formspree, Inc. (USA) ako sprostredkovateľ. Údaje nie sú využívané na iné účely a po vybavení komunikácie ich vymažem.</p>
+    <p><strong>Newsletter:</strong> Ak sa prihlásite na odber newslettera, uchovávam vašu e-mailovú adresu výlučne na zasielanie noviniek o obsahu tejto stránky. Odber môžete kedykoľvek zrušiť e-mailom na senselovaanna@gmail.com. Adresy sú spracúvané cez Formspree, Inc. (USA).</p>
+    <p><strong>Vaše práva:</strong> Máte právo požiadať o prístup k svojim údajom, ich opravu alebo vymazanie. Stačí napísať na vyššie uvedený e-mail.</p>
+    <p><strong>Cookies:</strong> Web nepoužíva sledovacie ani analytické cookies; lišta súhlasu s cookies preto nie je potrebná. Formuláre spracúva Formspree, ktorý môže používať technické cookies nevyhnutné na fungovanie svojej služby. Písma sú hostované priamo na tomto serveri.</p>
+  </div>
+</div>
+<script>
+  document.getElementById('gdpr-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('gdpr-modal').classList.remove('open'); });
+</script>
+<script>
+  (function () {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+    var figures = document.querySelectorAll('.article-figure');
+    if (!figures.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var fig = entry.target;
+        io.unobserve(fig);
+        fig.classList.add('shutter-in');
+        setTimeout(function () { fig.classList.add('shutter-out'); }, 560);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    figures.forEach(function (fig) { io.observe(fig); });
+  }());
+</script>
+<script src="cookie-consent.js"></script>
+</body>
+</html>
