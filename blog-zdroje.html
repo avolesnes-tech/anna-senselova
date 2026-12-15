@@ -284,6 +284,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">Sortiment Lipy</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -435,16 +436,26 @@ if (bar) {
   }, { passive: true });
 }
 
-// Hamburger
-const ham = document.getElementById('hamburger');
-const menu = document.getElementById('nav-menu');
-if (ham && menu) {
-  ham.addEventListener('click', () => {
-    const open = ham.getAttribute('aria-expanded') === 'true';
-    ham.setAttribute('aria-expanded', String(!open));
-    menu.classList.toggle('is-open', !open);
-  });
-}
+// Menu (hamburger a podmenu)
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('nav-menu');
+    if (!hamburger || !navMenu) return;
+    function isMobile() { return window.innerWidth <= 768; }
+    function closeAllDropdowns() { navMenu.querySelectorAll('.dropdown').forEach(function(d) { d.classList.remove('open','dropdown-open'); }); }
+    function closeMenu() { navMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); closeAllDropdowns(); }
+    hamburger.addEventListener('click', function() { var isOpen = navMenu.classList.toggle('open'); hamburger.classList.toggle('open', isOpen); hamburger.setAttribute('aria-expanded', String(isOpen)); });
+    navMenu.querySelectorAll('li > a').forEach(function(link) {
+      link.addEventListener('click', function(e) { var li = this.closest('li'); var dd = li.querySelector('.dropdown'); if (dd && isMobile()) { e.preventDefault(); dd.classList.toggle('open'); navMenu.querySelectorAll('.dropdown.open').forEach(function(d) { if (d !== dd) d.classList.remove('open'); }); } else if (!dd) { closeMenu(); } });
+    });
+    navMenu.querySelectorAll('.dropdown a').forEach(function(a) { a.addEventListener('click', function() { closeMenu(); }); });
+    navMenu.querySelectorAll('li').forEach(function(li) { var dd = li.querySelector('.dropdown'); if (!dd) return; var timer; li.addEventListener('mouseenter', function() { if (isMobile()) return; clearTimeout(timer); dd.classList.add('dropdown-open'); }); li.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); dd.addEventListener('mouseenter', function() { clearTimeout(timer); }); dd.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); });
+    document.addEventListener('click', function(e) { if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu(); });
+    window.addEventListener('resize', function() { if (!isMobile()) { closeMenu(); closeAllDropdowns(); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path) a.classList.add('active'); });
+  })();
 </script>
 <script src="cookie-consent.js"></script>
 </body>

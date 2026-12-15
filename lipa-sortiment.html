@@ -8,10 +8,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ako Lipa rástla na stránkach Živeny — Lipa — Anna Šenšelová</title>
-<meta name="description" content="Prvé roky Lipy číslo po čísle v dobovej Živene: od výzvy slovenským ženám cez stretnutie Anny Šenšelovej so žandárom až po vojnové roky, keď dopyt po slovenských výšivkách nečakane vzrástol.">
-<meta property="og:title" content="Ako Lipa rástla na stránkach Živeny">
-<meta property="og:description" content="Prvé roky Lipy číslo po čísle v dobovej Živene: od výzvy slovenským ženám cez stretnutie Anny Šenšelovej so žandárom až po vojnové roky, keď dopyt po slovenských výšivkách nečakane vzrástol.">
+<title>Čo všetko sa dalo kúpiť v Lipe — Lipa — Anna Šenšelová</title>
+<meta name="description" content="Batistové blúzky, detské čepčeky, vejáriky, keramika aj plášťiky na česanie: prechádzka sortimentom Lipy podľa fotografií a cien, ktoré uverejnila dobová Živena.">
+<meta property="og:title" content="Čo všetko sa dalo kúpiť v Lipe">
+<meta property="og:description" content="Batistové blúzky, detské čepčeky, vejáriky, keramika aj plášťiky na česanie: prechádzka sortimentom Lipy podľa fotografií a cien, ktoré uverejnila dobová Živena.">
 <meta property="og:image" content="https://mapaspomienok.sk/lipa_obrazok.jpg">
 <meta property="og:type" content="article">
 <link rel="preload" href="assets/motiv-ludovy.svg" as="image" type="image/svg+xml">
@@ -179,6 +179,12 @@ body { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.8; overflow-x: hidden
 .article-pull-quote cite { display: block; margin-top: 0.6rem; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; font-style: normal; color: var(--gold-dark); }
 .article-body p.article-zdroje { font-size: 0.92rem; line-height: 1.6; color: #5A5A5A; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid rgba(212,175,55,0.3); }
 .article-figure figcaption a { color: var(--red); }
+/* fotografie vedľa seba v rovnakej výške */
+.foto-rad { display: flex; gap: 1.1rem; align-items: flex-start; margin: 2.4rem 0; }
+.foto-rad .article-figure { flex: var(--pomer) 1 0; min-width: 0; margin: 0; }
+.foto-rad .article-figure img { max-height: none; }
+.foto-rad--1 { justify-content: center; }
+@media (max-width: 520px) { .foto-rad { gap: 0.7rem; } .foto-rad .article-figure figcaption { font-size: 0.82rem; } }
 
 /* ARTICLE FIGURE — shutter reveal */
 .article-figure {
@@ -278,7 +284,7 @@ body { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.8; overflow-x: hidden
 section[id], div[id] { scroll-margin-top: 72px; }
 
 </style>
-<link rel="canonical" href="https://www.mapaspomienok.sk/lipa-v-zivene.html">
+<link rel="canonical" href="https://www.mapaspomienok.sk/lipa-sortiment.html">
 <!-- Google Analytics 4 -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -313,6 +319,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">Sortiment Lipy</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -343,13 +350,13 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
   <div class="article-hero-inner">
     <a href="lipa.html" class="blog-back">← Späť na Lipu</a>
     <span class="article-category">Lipa</span>
-    <h1>Ako Lipa rástla na stránkach Živeny</h1>
+    <h1>Čo všetko sa dalo kúpiť v Lipe</h1>
     <div class="article-meta">
       <span>Anna Lockwoodová</span>
       <span class="article-meta-dot"></span>
       <span>December 2026</span>
       <span class="article-meta-dot"></span>
-      <span>10 min čítania</span>
+      <span>6 min čítania</span>
     </div>
   </div>
 </header>
@@ -357,68 +364,143 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
 <!-- ARTICLE BODY -->
 <article class="article-body">
 
-  <p>Keď som v digitálnej knižnici otvorila prvý ročník časopisu Živena z roku 1910, začal sa mi číslo po čísle odvíjať príbeh Lipy. Nie je to spätné rozprávanie niekoho, kto už vie, ako to celé dopadlo; sú to správy písané priamo uprostred diania, s nádejou, s obavami a občas aj s poriadnou dávkou trpkosti. A medzi nimi sa objavuje aj meno mojej pratety Anny Šenšelovej.</p>
+  <p>Keď som v starých číslach Živeny čítala o Lipe, ostala mi v hlave jednoduchá otázka: čo by som videla, keby som pred viac ako sto rokmi otvorila dvere jej predajne v Martine? Odpoveď je prekvapivo podrobná, lebo Živena tovar Lipy nielen opisovala, ale uverejňovala aj jeho fotografie a neraz aj ceny.</p>
 
-  <p>Hneď v prvom čísle sa slovenským ženám prihovára Elena Maróthy-Šoltésová. Spomína na veľkú martinskú výstavu výšiviek z roku 1887 a otvorene priznáva, že obchodnú stránku veci vtedy Slováci nevedeli využiť; ich výšivky sa medzitým predávali do cudziny pod menom uhorských alebo staronemeckých. Navrhuje preto založiť účastinnú spoločnosť a vysvetľuje, prečo sa do toho majú pustiť práve ženy:</p>
+  <p>Začalo sa drobnosťami. Na jeseň 1910 boli prvým tovarom Lipy paličkované čipky, vložky, štvorce, krúžky, lístky a ovály na všívanie do bielizne. Mala z nich zostavené vzorníky s cenami, ktoré posielala zákazníčkam na požiadanie a tie ich po niekoľkých dňoch vrátili. Kto chcel, mohol poslať vlastnú látku, vzor aj farby a Lipa mu dala výšivku zhotoviť na mieru; dnes by sme povedali, že to bol tak trochu zásielkový obchod.</p>
 
-  <div class="article-pull-quote">
-    „… výšivky sú dielom ženským. Vytvorila ich ženská k okrášľovaniu všetkých vecí namerená myseľ; v skutok previedly ich dovedné a pilné ruky ženské …“
-    <cite>Elena Maróthy-Šoltésová, Živena, 1910, č. 1</cite>
+  <p>V marci 1911 už mala vlastnú predajňu a Živena ňou čitateľky sprevádza, akoby išlo o výstavu. V detskom oddelení boli čepčeky, povijany, zásterky a šatočky, hotové aj iba pristrihnuté. Dámy si mohli vybrať batistové a tylové blúzky, divadelné čepce, jemné šály, slnečníky, zlatom šité pásy a ozdoby do vlasov; a nevesty si tu vedeli zostaviť celú výbavu, od posteľných súprav a obrusov až po záclony. Nezabudlo sa ani na pánov, pre ktorých bol značný výber vyšívaných náprseniek.</p>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.575">
+      <img src="zivena-mapa/detske-cepceky-1912.webp" alt="Detské čepčeky z farebného hodvábu" width="1068" height="678" loading="lazy" decoding="async">
+      <figcaption>Detské čepčeky z farebného hodvábu. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:2c5452da-2256-4a36-93ba-370c08b6f092" target="_blank" rel="noopener noreferrer">Živena 1912, č. 7, s. 219</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.716">
+      <img src="zivena-mapa/decky-na-tyle-1912.webp" alt="Dečky vyšívané na tyle" width="1268" height="739" loading="lazy" decoding="async">
+      <figcaption>Dečky vyšívané na tyle. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:04238c3c-e2e1-417e-8e98-4fddad470626" target="_blank" rel="noopener noreferrer">Živena 1912, č. 7, s. 217</a></figcaption>
+    </figure>
   </div>
 
-  <p>Pod prospekt budúcej spoločnosti sa 26. decembra 1909 podpísal spolok Živena a dvadsaťdeväť žien. Základný kapitál mal byť 25 000 korún, rozdelený na tisíc účastín po 25 korún; cenu určili zámerne takú nízku, aby sa mohli zapojiť aj chudobnejšie ženy. V správe z výborového zasadnutia Živeny z 12. decembra 1909 som našla aj vetu, pri ktorej som sa musela zastaviť: slečne Anne Šenšelovej, ktorá odišla do Prahy na štúdiá, aby sa pripravila na obchodné zavádzanie výšivkárstva, udelil výbor podporu 100 korún. Nová spoločnosť ešte v prospekte nemala ani meno a moja prateta sa na túto prácu už pripravovala.</p>
+  <p>Prekvapilo ma, že Lipa neboli iba výšivky. Predávala aj košíky, drevené výrobky, hračky a maľovanú keramiku a zákazníčkam ochotne prepustila aj látky a bavlnky, aby si mohli vyšívať samy. Na fotografii z roku 1912 vidno jej keramický sklad: džbánky, vázy, misy a taniere natlačené jeden vedľa druhého a za nimi obyčajný rebrík.</p>
 
-  <p>Ustanovujúce valné zhromaždenie sa konalo 3. augusta 1910 v Martine. Živena už novú spoločnosť volá Lipa a predstavuje jej prvé vedenie: na čele stála Elena Maróthy-Šoltésová, zastupovali ju Anna Rolková a Margita Pauliny-Tóthová, účtovníčkou a tajomníčkou sa stala Anna Šenšelová a pokladníkom Fedor Jesenský. Na jeseň už Lipa hľadala po slovenských krajoch vyšívačky, ktoré si samy hovorili „švajky“, a vyslala za nimi svoju úradníčku, slečnu Annu Šenšelovú, aby sa s nimi zoznámila, dala im potrebné pokyny a zistila, kde ktorá technika prevláda.</p>
-
-  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
-
-  <p>Od 1. marca 1911 mala Lipa vlastné priestory v dome Gustáva Šimku blízko martinského námestia a Živena nadšene vymenúva, čo všetko sa v nich dá vidieť: detské čepčeky a šatočky, tylové a batistové blúzky, divadelné čepce, slnečníky, záclony, posteľné súpravy aj kúsky do výbavy pre nevesty. Zastúpené boli výšivky z Prešporskej, Nitrianskej, Zvolenskej, Hontianskej, Tekovskej aj Trenčianskej stolice; akoby sa na jednom mieste zišla mapa slovenských výšiviek.</p>
-
-  <p>Prekvapili ma aj čísla. V prvom obchodnom roku predala Lipa tovar za vyše 12 368 korún, v druhom už za 27 131 korún, teda viac než dvojnásobok. Pracovníčkam vtedy vyplatila 22 211 korún. Účastinárom dividendu nedala; valné zhromaždenie v auguste 1912 rozhodlo, že peniaze radšej poslúžia ďalšiemu rozvoju. Jeden z účastinárov vtedy napísal, že Lipa patrí k tým málo slovenským podnikom, ktoré dávajú ľudu „nielen slová, ale i skutočný chlieb“.</p>
-
-  <p>Za týmito číslami boli aj dlhé cesty. V tej istej správe sa píše, že tajomníčka spolku, teda Anna, prešla cez zimné mesiace šesť stolíc od Prešporskej až po Novohradskú a zavítala aj do Šariša. Že to nebývali iba príjemné výlety, ukazuje jej vlastné rozprávanie zo začiatku roka 1913, keď sa na cestu vybrali dve „slečny z Lipy“. Na trnavskej stanici sa rozprávali po slovensky, čím vzbudili pozornosť žandára; a keďže pri sebe nemali žiadne preukazy, odviezol ich na pohraničnú políciu do Skalice. Vypočúvali každú osobitne, prezreli im kabelky a podozrievali ich, že cestovanie je len zámienka a ony sú v skutočnosti národnostné agitátorky. Pustili ich až na druhý deň popoludní.</p>
-
-  <div class="article-pull-quote">
-    „Až som sa im veru z chuti zasmiala, že si ma len tak obzreli. Teda, hľa, akí sme my vtáci!“
-    <cite>Anna Šenšelová (A. Š.), Živena, 1913, č. 2</cite>
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:1.360">
+      <img src="zivena-mapa/keramicky-sklad-lipy-1912.webp" alt="Keramický sklad Lipy" width="1292" height="950" loading="lazy" decoding="async">
+      <figcaption>Keramický sklad Lipy. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:04238c3c-e2e1-417e-8e98-4fddad470626" target="_blank" rel="noopener noreferrer">Živena 1912, č. 7, s. 217</a></figcaption>
+    </figure>
   </div>
 
-  <p>Pod rozprávaním sú iba iniciálky A. Š.; patria Anne Šenšelovej, tajomníčke Lipy a mojej pratete. V ostatných správach sa o nej iba píše; tu ju zrazu počujem hovoriť, s humorom a s odvahou.</p>
+  <p>Za výšivkami bol pritom vždy konkrétny kraj. Prešporská stolica bola zastúpená jemnučkými tylovými prácami, Nitrianska svojím osobitým vyšívaním a Zvolenská starými vzormi zo Slatiny, Detvy a Očovej. V roku 1914 Živena uverejnila na jednej strane tri šály, s piešťanskou, hradišťskou a slatinskou výšivkou; stačí sa na ne chvíľu pozerať a rozdiely začne človek naozaj vidieť.</p>
 
-  <p>O Lipe sa medzitým hovorilo čoraz ďalej. Pražský časopis Ženský svět vyzdvihol, že chce cudzinu presvedčiť, že tieto umelecké predmety sú dielom slovenských rúk; z výstav v Košiciach a v Miškovci si priniesla strieborné medaily. V roku 1913 vystavovala vo Viedni aj v českých mestách a len v Jaroměři si slovenské výšivky za tri dni prišlo pozrieť do 1 600 ľudí. Pre Český ples vo Viedni dodala tristo rovnakých vyšívaných vejárikov; Živena s humorom opisuje, koľko urgovania to stálo, lebo jedna vyšívačka práve dokopala repu a inej chýbal hodváb.</p>
-
-  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
-
-  <p>Potom prišla vojna. V obchodnom roku 1914/15 klesol predaj z 37 000 na približne 15 000 korún a za prácu vyplatila Lipa necelých 5 000 korún, kým rok predtým vyše 23 000. Odberateľov ubudlo a v strate bol aj časopis Živena, ktorý Lipa od roku 1913 vydávala a nechcela ho nechať zaniknúť.</p>
-
-  <p>Najviac ma však prekvapila rubrika, ktorú mala Lipa v Živene. Pred vojnou v nej radila, čo sa nosí; v auguste 1914 už píše, že samo slovo móda teraz uráža každú ľudskú dušu, a vyzýva ženy, aby pomáhali rodinám vojakov. V ďalších číslach si doberá panie, pre ktoré je ošetrovanie ranených iba novou módou, radí, ako zo starého prešiť deťom šaty do školy, a pred Vianocami prosí tých, čo majú všetkého dosť, aby sa podelili. V roku 1915 pribudla aj kuchyňa: kaša na niekoľko spôsobov, mladá žihľava pripravená ako špenát a prosba, či niektorá gazdiná nevie upiecť chutný chlieb z kukuričnej múky. O výšivkách tu niekedy niet ani slova; je to skôr obraz toho, čím ženy vtedy naozaj žili.</p>
-
-  <p>O to zaujímavejšie je, čo prišlo potom. V polovici roka 1916 rubrika hlási, že po ročnej stagnácii kupujúcich stále pribúda a pestro vyšívané blúzky a šaty idú na odbyt tak, že Lipa nestačí dopytu a zákazníčky jej to vyčítajú. Prečo práve uprostred vojny? Živena ukazuje hneď viacero dôvodov. Tým prvým bola nová túha po vlastnom štýle. Viedeň i Pešť sa chceli odpútať od parížskej a londýnskej módy, o vlastnú sa usilovali aj Nemky a Češky; a rubrika Lipy k tomu Slovenky vyzývala už v októbri 1914:</p>
-
-  <div class="article-pull-quote">
-    „… bolo by už raz na čase, aby sme sa i my prebudily a tvorily si svoju módu, zdobily sa len tým, čo je naše …“
-    <cite>Rubrika Lipa, Živena, 1914, č. 10</cite>
+  <div class="foto-rad foto-rad--3">
+    <figure class="article-figure" style="--pomer:0.842">
+      <img src="zivena-mapa/sal-piestanska-vysivka-1914.webp" alt="Piešťanská výšivka" width="497" height="590" loading="lazy" decoding="async">
+      <figcaption>Piešťanská výšivka. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, č. 2, s. 63</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:0.808">
+      <img src="zivena-mapa/sal-hradistska-vysivka-1914.webp" alt="Hradišťská výšivka" width="539" height="667" loading="lazy" decoding="async">
+      <figcaption>Hradišťská výšivka. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, č. 2, s. 63</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:0.760">
+      <img src="zivena-mapa/sal-slatinska-vysivka-1914.webp" alt="Slatinská výšivka" width="475" height="625" loading="lazy" decoding="async">
+      <figcaption>Slatinská výšivka. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, č. 2, s. 63</a></figcaption>
+    </figure>
   </div>
 
-  <p>Druhým dôvodom boli výstavy. Na jar 1915 pripravili české dámy v Prahe výstavu krojov, ktorá mala dostať ľudové motívy do moderného obliekania, a vďaka Lujze Hálekovej na nej nechýbala ani Lipa. Jej práce chválili za jemnosť, presnosť a prekvapivo aj za nízku cenu; o niekoľko týždňov už Živena píše, že mladé Pražanky nosia šaty podľa čičmianskeho kroja. Výšivky potom chodili z výstavky na výstavku. V Žiline sa tešili veľkému odbytu a v Liptovskom Mikuláši mala v roku 1916 veľká časť z nich hneď v prvý deň ceduľku, že je predaná.</p>
+  <p>Od januára 1913 mala Lipa v Živene vlastnú rubriku a s ňou aj niečo ako obrázkový katalóg. Vyobrazenia mali čísla, podľa ktorých sa dalo objednávať. Vyšívaný pás stál od 4 do 20 korún, límček 7 až 8, väčší golier 9, tylový šál vyšívaný hodvábom od 60 korún a blúzky od 32 do 70. Nebol to lacný tovar; celoročné predplatné Živeny stálo vtedy 4 koruny a účastina Lipy mala nominálnu hodnotu 25 korún. Rubrika však hneď v úvode upozorňuje, že veci nie sú vždy na sklade, termín sa nedá presne určiť a cena kolíše podľa obdobia, v ktorom sa predmet zhotovuje:</p>
 
-  <figure class="article-figure">
-    <img src="zivena-mapa/vystavka-liptovsky-mikulas-1916.webp" alt="Výstavka Lipy v Liptovskom Mikuláši" width="1092" height="522" loading="lazy" decoding="async">
-    <figcaption>Výstavka Lipy v Liptovskom Mikuláši. Živena, 1916, č. 7-8, s. 160. <a href="https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:3412b480-49d3-48b1-983e-3d701b023b18" target="_blank" rel="noopener noreferrer">Sken v digitálnej knižnici SNK</a></figcaption>
-  </figure>
+  <div class="article-pull-quote">
+    „Toto je najnepríjemnejšia stránka obchodu s umeleckými výrobkami nášho ľudu, ale zato práve ho charakterizuje.“
+    <cite>Rubrika Lipa, Živena, 1913, č. 1</cite>
+  </div>
 
-  <p>V obchodnom roku 1916/17 tak Lipa predala tovar za vyše 43 000 korún, najviac vo svojej dovtedajšej histórii, a za výšivky vyplatila 30 319 korún, šesťkrát viac než dva roky predtým. Za časťou tohto rastu bola zrejme aj drahota; cverny, ktoré predtým stáli 15 grajciarov, stáli v roku 1916 celú zlatku. Chýbala bavlna aj látky a mnohé vyšívačky radšej odchádzali za lepšie platenou prácou. V roku 1918 sa už materiál nedal takmer kúpiť a výšivky sa nesmeli vyvážať za hranice Uhorska. Elena Maróthy-Šoltésová to vtedy zhrnula triezvo: vojna umožnila Lipe väčšie zisky, no priniesla jej aj ťažkosti, s ktorými sa musela boriť.</p>
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.369">
+      <img src="zivena-mapa/bluzka-vzor-712-1913.webp" alt="Blúzka, vzor 712, 70 korún" width="627" height="458" loading="lazy" decoding="async">
+      <figcaption>Blúzka, vzor 712, 70 korún. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb?page=uuid:62abe0ca-3c68-489e-9429-82f5d9a16bb7" target="_blank" rel="noopener noreferrer">Živena 1913, č. 4, s. 126</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.367">
+      <img src="zivena-mapa/bluzka-vzor-780-1913.webp" alt="Blúzka, vzor 780, 60 korún" width="670" height="490" loading="lazy" decoding="async">
+      <figcaption>Blúzka, vzor 780, 60 korún. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb?page=uuid:2f2dfe13-af46-471b-b900-57d2c375e2f6" target="_blank" rel="noopener noreferrer">Živena 1913, č. 4, s. 128</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.369">
+      <img src="zivena-mapa/bluzka-vzor-717-1913.webp" alt="Blúzka, vzor 717, 42 korún" width="809" height="591" loading="lazy" decoding="async">
+      <figcaption>Blúzka, vzor 717, 42 korún. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb" target="_blank" rel="noopener noreferrer">Živena 1913, č. 4, s. 127</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.372">
+      <img src="zivena-mapa/bluzka-vzor-708-1913.webp" alt="Blúzka, vzor 708, 32 korún" width="668" height="487" loading="lazy" decoding="async">
+      <figcaption>Blúzka, vzor 708, 32 korún. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb" target="_blank" rel="noopener noreferrer">Živena 1913, č. 4, s. 127</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.171">
+      <img src="zivena-mapa/golier-vzor-541-1913.webp" alt="Golier, vzor 541, 9 korún" width="540" height="461" loading="lazy" decoding="async">
+      <figcaption>Golier, vzor 541, 9 korún. <a href="https://dikda.snk.sk/view/uuid:27a2c087-a2b3-4a0d-a523-b6642270e8ec?page=uuid:dc299b36-22e5-4a58-851f-5f45cd7d8404" target="_blank" rel="noopener noreferrer">Živena 1913, č. 3, s. 94</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.310">
+      <img src="zivena-mapa/garnitura-vzor-540-1913.webp" alt="Garnitúra, vzor 540, 18 korún" width="579" height="442" loading="lazy" decoding="async">
+      <figcaption>Garnitúra, vzor 540, 18 korún. <a href="https://dikda.snk.sk/view/uuid:27a2c087-a2b3-4a0d-a523-b6642270e8ec?page=uuid:47e25cdf-8fc5-4da8-9670-c891c9441611" target="_blank" rel="noopener noreferrer">Živena 1913, č. 3, s. 95</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Najviac sa mi páči, že Lipa nechcela nechať ľudovú výšivku v truhlici. V roku 1913 rubrika odporúča dievčatám na tenis voľnú blúzku s viazankou zo slovenskej stužky, gazdinám ranný čepček na spôsob sedliackych čepcov a na detský kočík prikrývku z vyšívaného tylu. Výšivka mala patriť aj do bytu, na záclony, obrusy a vankúše. O rok neskôr už mala Lipa na sklade plášťiky na česanie, golieriky paličkované zo strieborných a zlatých nití a prijímala objednávky na vyšívané vejáriky. Pred Vianocami 1913 sa dokonca prihovorila mužom; nech nekupujú nepotrebné veci, ale výšivku, a ak si nevedia rady, Lipa im poradí alebo pošle niečo na výber.</p>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.273">
+      <img src="zivena-mapa/prikryvka-na-kocik-1913.webp" alt="Tylová prikrývka na detský kočík" width="551" height="433" loading="lazy" decoding="async">
+      <figcaption>Tylová prikrývka na detský kočík. <a href="https://dikda.snk.sk/view/uuid:c63e507c-ecfb-47d1-9d79-5a092b9ffd67?page=uuid:3c5c1a8d-1908-40c9-83c8-9e71fac69204" target="_blank" rel="noopener noreferrer">Živena 1913, č. 10, s. 327</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.533">
+      <img src="zivena-mapa/farebna-prikryvka-1913.webp" alt="Farebná ozdobná prikrývka" width="636" height="415" loading="lazy" decoding="async">
+      <figcaption>Farebná ozdobná prikrývka. <a href="https://dikda.snk.sk/view/uuid:c63e507c-ecfb-47d1-9d79-5a092b9ffd67?page=uuid:3c5c1a8d-1908-40c9-83c8-9e71fac69204" target="_blank" rel="noopener noreferrer">Živena 1913, č. 10, s. 327</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:0.760">
+      <img src="zivena-mapa/slatinska-stora-saly-1913.webp" alt="Slatinská stóra, prešporské šály, dečky a pásy" width="689" height="907" loading="lazy" decoding="async">
+      <figcaption>Slatinská stóra, prešporské šály, dečky a pásy. <a href="https://dikda.snk.sk/view/uuid:f81277c3-d9c3-4d38-b436-5fef667e28c6?page=uuid:57b6a056-3f1b-46ba-a2d1-79827916ce6d" target="_blank" rel="noopener noreferrer">Živena 1913, č. 11, s. 358</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.049">
+      <img src="zivena-mapa/milieu-krizikova-vysivka-1912.webp" alt="Milieu, krížiková a prelamovaná výšivka" width="827" height="788" loading="lazy" decoding="async">
+      <figcaption>Milieu, krížiková a prelamovaná výšivka. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:f82a60d5-9ca1-4f7c-9a34-16d105c26731" target="_blank" rel="noopener noreferrer">Živena 1912, č. 7, s. 221</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Od roku 1913 pribudli v ponuke aj české paličkované čipky od Antonína Koblica z Vamberka a Lipa sa ich pôvodom netajila. Inzerát z júna 1914 ukazuje, kam sa jej sortiment za necelé štyri roky dostal; vedľa čipiek, blúzok a detských šatočiek sú v ňom aj kostolné rúcha, keramika a drevené výrobky a pod tým všetkým uistenie: „Všetko zaručene ručná ľudová práca!“</p>
+
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:0.823">
+      <img src="zivena-mapa/inzerat-lipy-1914.webp" alt="Inzerát Lipy" width="746" height="906" loading="lazy" decoding="async">
+      <figcaption>Inzerát Lipy. <a href="https://dikda.snk.sk/view/uuid:861db1c8-5293-4c07-80e7-da3c024b67ff?page=uuid:bb283d0d-3392-45fd-982d-d38cebd0a049" target="_blank" rel="noopener noreferrer">Živena 1914, č. 6, s. 194</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Ani vojna túto pestrosť celkom nezrušila. Na výstavke v Liptovskom Mikuláši v roku 1916 boli obrusy, tylové šály, záclony, blúzky, detské šatočky, piešťanské čepce aj vejáriky. O rok neskôr však Lipa predpokladala, že výroba bieleho tovaru, dovtedy najbežnejšieho, bude stagnovať, a chcela sa viac sústrediť na farebné, krojové a paličkované veci.</p>
+
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:2.092">
+      <img src="zivena-mapa/vystavka-liptovsky-mikulas-1916.webp" alt="Výstavka Lipy v Liptovskom Mikuláši" width="1092" height="522" loading="lazy" decoding="async">
+      <figcaption>Výstavka Lipy v Liptovskom Mikuláši. <a href="https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:3412b480-49d3-48b1-983e-3d701b023b18" target="_blank" rel="noopener noreferrer">Živena 1916, č. 7–8, s. 160</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Medzi vecami po Anne Šenšelovej je aj strieborný paličkovaný golier; či prešiel pultom Lipy, sa už možno nedozviem, no práve také golieriky mala podľa Živeny stále na sklade. A vo februári 1914 tam o jej výšivkách stojí veta, ktorú by som dnes pokojne podpísala:</p>
+
+  <div class="article-pull-quote">
+    „… je s takou svedomitosťou zhotovená, že i po rokoch má majiteľka z nej jednakú radosť a ceny netratí.“
+    <cite>Rubrika Lipa, Živena, 1914, č. 2</cite>
+  </div>
 
   <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
-
-  <figure class="article-figure">
-    <img src="zivena-mapa/stvorce-slatinska-vysivka-1914.webp" alt="Štvorce so slatinskou výšivkou" width="676" height="700" loading="lazy" decoding="async">
-    <figcaption>Štvorce so slatinskou výšivkou. Živena, 1914, č. 2, s. 62. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:870f78f1-4925-4e61-be8c-d1b26e86af03" target="_blank" rel="noopener noreferrer">Sken v digitálnej knižnici SNK</a></figcaption>
-  </figure>
 
   <p>Pri pohľade na staré fotografie s ukážkami prác Lipy ma neprestáva udivovať mravenčia práca žien, ktoré boli obyčajné sedliačky, a predsa dokázali zrobenými rukami vytvoriť také precízne a dokonalé umelecké diela. Preto obdivujem aj celý obchodný koncept Lipy. Z každého jej výrobku, z každého článku v Živene aj z každého strategického kroku, ktorý počas svojho fungovania urobila, cítiť, že v strede všetkého je slovenská žena a jej práca, trpezlivosť, láska a talent. Ich výsledkom sú tieto úchvatné diela.</p>
 
-  <p class="article-zdroje">Zdroje: Živena, roč. 1 (1910), č. 1, 8 a 11; roč. 2 (1911), č. 3, 7/8 a 10/11; roč. 3 (1912), č. 8; roč. 4 (1913), č. 2 a 11; roč. 5 (1914), č. 1 a 8 až 12; roč. 6 (1915), č. 1 až 10; roč. 7 (1916), č. 1, 5/6, 7/8 a 9; roč. 8 (1917), č. 4/6; roč. 9 (1918), č. 7 a 8. Digitálna knižnica SNK, dikda.snk.sk.</p>
+  <p class="article-zdroje">Zdroje: Živena, roč. 1 (1910), č. 11; roč. 2 (1911), č. 3; roč. 3 (1912), č. 7; roč. 4 (1913), č. 1, 3 až 6 a 10 až 12; roč. 5 (1914), č. 2, 3, 5 a 6; roč. 7 (1916), č. 7/8; roč. 8 (1917), č. 4/6. Obrázky: Slovenská národná knižnica, DIKDA, dikda.snk.sk; výrezy zo skenov, autor fotografií neuvedený.</p>
 
 </article>
 
@@ -492,10 +574,11 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
     window.addEventListener('resize', function() { if (!isMobile()) { closeMenu(); closeAllDropdowns(); } });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
     var path = window.location.pathname.split('/').pop() || 'index.html';
-    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path || href === 'lipa.html') a.classList.add('active'); });
+    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path) a.classList.add('active'); });
   })();
 
   document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
     var link = e.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');

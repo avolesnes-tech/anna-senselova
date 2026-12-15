@@ -255,6 +255,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">Sortiment Lipy</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -393,6 +394,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
   })();
 
   document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
     var link = e.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');

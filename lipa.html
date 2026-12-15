@@ -206,6 +206,10 @@ p.body:last-child { margin-bottom: 0; }
 /* Card body */
 .sort-card-body { padding: 1.4rem 1.5rem 1.6rem; }
 
+.sortiment-clanok { text-align: center; max-width: 680px; margin: 3.5rem auto 0; }
+.sortiment-clanok a { display: inline-block; margin-top: 0.8rem; padding: 0.9rem 1.8rem; border: 1px solid var(--red); font-family: 'Cinzel', serif; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); text-decoration: none; transition: background var(--transition-base), color var(--transition-base); }
+.sortiment-clanok a:hover, .sortiment-clanok a:focus-visible { background: var(--red); color: #fff; }
+
 /* TIMELINE */
 #historia { background: var(--section-alt); }
 .timeline { position: relative; max-width: 780px; margin: 0 auto; text-align: left; }
@@ -311,12 +315,6 @@ tfoot td { padding: 0.7rem 1rem; font-size: 0.82rem; font-style: italic; color: 
 .ba-decor-caption { margin-top: 0.8rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); text-align: center; font-style: italic; }
 @media (max-width: 720px) { .ba-layout { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { #zeny-a-praca .section-inner > div { grid-template-columns: 1fr !important; gap: 2rem !important; } }
-
-/* ČLÁNOK: LIPA V ŽIVENE */
-#lipa-v-zivene { background: var(--cream); }
-.lipa-clanok-perex { max-width: 680px; margin-left: auto; margin-right: auto; }
-.lipa-clanok-odkaz { display: inline-block; margin-top: 0.6rem; padding: 0.9rem 1.8rem; border: 1px solid var(--red); font-family: 'Cinzel', serif; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); text-decoration: none; transition: background var(--transition-base), color var(--transition-base); }
-.lipa-clanok-odkaz:hover, .lipa-clanok-odkaz:focus-visible { background: var(--red); color: #fff; }
 
 /* SLOVENSKOST */
 #slovenskost { background: var(--section-alt); }
@@ -935,6 +933,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">Sortiment Lipy</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -1224,6 +1223,10 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
       </div>
 
     </div>
+    <div class="sortiment-clanok reveal">
+      <p class="body">Ako vyzerali výrobky Lipy a koľko stáli, ukazujú fotografie a ceny v dobovej Živene.</p>
+      <a href="lipa-sortiment.html">Čo všetko sa dalo kúpiť v Lipe →</a>
+    </div>
   </div>
 </section>
 
@@ -1366,16 +1369,6 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
   </div>
 </section>
 
-<!-- ČLÁNOK: LIPA V ŽIVENE -->
-<section id="lipa-v-zivene">
-  <div class="section-inner centered reveal">
-    <span class="section-label">Z dobovej tlače</span>
-    <h2 class="script">Ako Lipa rástla na stránkach Živeny</h2>
-    <div class="gold-line"></div>
-    <p class="lead lipa-clanok-perex">Prvé roky Lipy číslo po čísle v dobovej Živene: od výzvy slovenským ženám cez stretnutie Anny Šenšelovej so žandárom až po vojnové roky, keď dopyt po slovenských výšivkách nečakane vzrástol.</p>
-    <a href="lipa-v-zivene.html" class="lipa-clanok-odkaz">Čítať článok →</a>
-  </div>
-</section>
 
 <!-- SLOVENSKOST -->
 <section id="slovenskost">
@@ -1578,6 +1571,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
      PAGE TRANSITION (fade out on navigate)
      ============================================= */
   document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
     var link = e.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');
