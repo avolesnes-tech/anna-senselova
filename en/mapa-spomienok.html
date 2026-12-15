@@ -413,6 +413,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">What Lipa sold</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -774,6 +775,7 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
     document.body.style.opacity = '1';
   }); });
   document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
     var link = e.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href');

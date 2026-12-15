@@ -881,6 +881,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
         <a href="anna-senselova.html">Anna Šenšelová</a>
         <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
         <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">What Lipa sold</a>
         <a href="zivena.html">Živena</a>
       </div>
     </li>
@@ -1394,6 +1395,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
   })();
   /* page transition */
   document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
     var l = e.target.closest('a[href]'); if(!l) return;
     var h = l.getAttribute('href');
     if(!h||h.startsWith('#')||h.startsWith('http')||h.startsWith('mailto')||l.target==='_blank') return;
@@ -1645,6 +1647,7 @@ function lightboxKey(e) {
   });
 
   document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
     const link = e.target.closest('a[href]');
     if (!link) return;
     const href = link.getAttribute('href');

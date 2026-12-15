@@ -35,6 +35,8 @@
   <!-- SK – Sortiment Lipy (článok) -->
   <url>
     <loc>https://mapaspomienok.sk/lipa-sortiment.html</loc>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapaspomienok.sk/lipa-sortiment.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapaspomienok.sk/en/lipa-sortiment.html"/>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -168,6 +170,16 @@
     <lastmod>2026-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- EN – Sortiment Lipy (článok) -->
+  <url>
+    <loc>https://mapaspomienok.sk/en/lipa-sortiment.html</loc>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://mapaspomienok.sk/lipa-sortiment.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mapaspomienok.sk/en/lipa-sortiment.html"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- EN – Živena -->

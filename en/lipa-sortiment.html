@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What you could buy at Lipa · Lipa · Anna Šenšelová</title>
+<meta name="description" content="Batiste blouses, children's bonnets, fans, ceramics and even combing capes: a walk through Lipa's goods, following the photographs and prices printed in Živena at the time.">
+<meta property="og:title" content="What you could buy at Lipa">
+<meta property="og:description" content="Batiste blouses, children's bonnets, fans, ceramics and even combing capes: a walk through Lipa's goods, following the photographs and prices printed in Živena at the time.">
+<meta property="og:image" content="https://mapaspomienok.sk/lipa_obrazok.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<link rel="alternate" hreflang="sk" href="https://mapaspomienok.sk/lipa-sortiment.html">
+<link rel="alternate" hreflang="en" href="https://mapaspomienok.sk/en/lipa-sortiment.html">
+<link rel="preload" href="../assets/motiv-ludovy.svg" as="image" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+
+:root {
+  --max-prose: 680px;
+  --transition-base: 0.3s ease;
+}
+
+body { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.8; overflow-x: hidden; }
+
+/* READING PROGRESS */
+.reading-progress {
+  position: fixed; top: var(--nav-height); left: 0; width: 0%; height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  z-index: 9997; transition: width 0.1s linear; pointer-events: none;
+}
+
+/* HERO */
+.article-hero {
+  padding: calc(var(--nav-height) + 5rem) 2rem 4rem;
+  background: var(--section-alt);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.article-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(196,30,58,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(212,175,55,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.article-hero-inner {
+  position: relative; z-index: 1;
+  max-width: var(--max-prose);
+  margin: 0 auto;
+}
+.blog-back {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  transition: color var(--transition-base);
+  opacity: 0.75;
+}
+.blog-back:hover { color: var(--red); opacity: 1; }
+.article-category {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.article-hero h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  color: var(--red);
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+.article-meta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(107,80,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.article-meta-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(107,80,0,0.25);
+  display: inline-block;
+}
+
+/* ARTICLE BODY */
+.article-body {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 4rem 2rem 5rem;
+}
+
+.article-body p {
+  color: #2e2e2e;
+  margin-bottom: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+@keyframes dropcapIn {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.article-body p:first-child::first-letter {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 4.2rem;
+  color: var(--red);
+  float: left;
+  line-height: 0.75;
+  margin: 0.1em 0.08em 0 0;
+  animation: dropcapIn 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-body p:first-child::first-letter { animation: none; }
+}
+
+.article-body em {
+  font-style: italic;
+  color: rgba(107,80,0,0.85);
+}
+
+.article-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  opacity: 0.35;
+}
+.article-divider::before,
+.article-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.article-divider::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.article-pull-quote {
+  border-left: 3px solid var(--red);
+  padding: 1rem 1.5rem;
+  margin: 2.5rem 0;
+  background: rgba(196,30,58,0.04);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  color: #252525;
+  line-height: 1.75;
+}
+
+.article-pull-quote cite { display: block; margin-top: 0.6rem; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; font-style: normal; color: var(--gold-dark); }
+.article-body p.article-zdroje { font-size: 0.92rem; line-height: 1.6; color: #5A5A5A; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid rgba(212,175,55,0.3); }
+.article-figure figcaption a { color: var(--red); }
+/* fotografie vedľa seba v rovnakej výške */
+.foto-rad { display: flex; gap: 1.1rem; align-items: flex-start; margin: 2.4rem 0; }
+.foto-rad .article-figure { flex: var(--pomer) 1 0; min-width: 0; margin: 0; }
+.foto-rad .article-figure img { max-height: none; }
+.foto-rad--1 { justify-content: center; }
+@media (max-width: 520px) { .foto-rad { gap: 0.7rem; } .foto-rad .article-figure figcaption { font-size: 0.82rem; } }
+
+/* ARTICLE FIGURE — shutter reveal */
+.article-figure {
+  margin: 2.8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shutter overlay — sweeps left→right then right→off */
+.article-figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, var(--red) 0%, #c4955a 55%, #d4af37 100%);
+  transform: translateX(-102%);
+  z-index: 3;
+  pointer-events: none;
+}
+.article-figure.shutter-in::after {
+  transform: translateX(0);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.article-figure.shutter-out::after {
+  transform: translateX(102%);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1) 0.08s;
+}
+
+/* Image: starts slightly zoomed, settles on reveal */
+.article-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  border-top: 3px solid var(--red);
+  transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.article-figure.shutter-out img {
+  transform: scale(1.0);
+}
+
+/* Hover: very slow, gentle Ken Burns — almost breathing */
+@media (hover: hover) {
+  .article-figure:hover img {
+    transform: scale(1.025) translateY(-3px);
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+/* Figcaption: drifts up after reveal */
+.article-figure figcaption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  color: #5A5A5A;
+  line-height: 1.55;
+  margin-top: 0.6rem;
+  padding-left: 0.2rem;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.55s ease 0.85s, transform 0.55s ease 0.85s;
+}
+.article-figure.shutter-out figcaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .article-figure::after { display: none; }
+  .article-figure img { transform: none !important; transition: none !important; }
+  .article-figure figcaption { opacity: 1; transform: none; transition: none; }
+}
+
+/* ARTICLE FOOTER NAV */
+.article-footer-nav {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  padding-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.article-footer-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  transition: color var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.article-footer-nav a:hover { color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+section[id], div[id] { scroll-margin-top: 72px; }
+
+</style>
+<link rel="canonical" href="https://www.mapaspomienok.sk/en/lipa-sortiment.html">
+<!-- Google Analytics 4 -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wait_for_update':500});
+(function(){try{var c=localStorage.getItem('mapa_cookie_consent');if(c==='granted')gtag('consent','update',{'analytics_storage':'granted'});}catch(e){}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9CQBEXP5LQ"></script>
+<script>gtag('js',new Date());gtag('config','G-9CQBEXP5LQ',{'anonymize_ip':true});</script>
+</head>
+<body class="ornaments-always">
+<div class="side-ornament side-ornament--left"  aria-hidden="true"></div>
+<div class="side-ornament side-ornament--right" aria-hidden="true"></div>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Map of Memories – home">
+    <picture>
+      <source srcset="../assets/logo-nav-v2.webp" type="image/webp">
+      <img src="../assets/logo-nav-v2.webp" alt="Mapa Spomienok" width="216" height="44" loading="eager" decoding="async">
+    </picture>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="nav-menu">
+    <li>
+      <a href="index.html#pribeh" id="nav-pribeh">Story ▾</a>
+      <div class="dropdown" id="dd-pribeh">
+        <span class="dropdown-label">Story</span>
+        <a href="anna-senselova.html">Anna Šenšelová</a>
+        <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
+        <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">What Lipa sold</a>
+        <a href="zivena.html">Živena</a>
+      </div>
+    </li>
+    <li>
+      <a href="index.html#galeria-vysiviek" id="nav-galeria">Gallery ▾</a>
+      <div class="dropdown" id="dd-galeria">
+        <span class="dropdown-label">Gallery</span>
+        <a href="galeria-vysiviek.html">Anna Šenšelová's Embroidery Collection</a>
+        <a href="galeria-ludove.html">Other folk embroideries and garments</a>
+        <a href="galeria-babik.html">Folk costume dolls</a>
+      </div>
+    </li>
+    <li><a href="mapa-spomienok.html" id="nav-mapa">Embroidery Map</a></li>
+    <li><a href="blog.html" id="nav-blog">Blog</a></li>
+    <li><a href="spojme-sa.html" id="nav-spojme">Contact</a></li>
+    <li class="nav-lang-item"><a href="../lipa-sortiment.html" lang="sk" hreflang="sk" class="nav-lang-link">SK · Slovenská verzia</a></li>
+  </ul>
+  <div class="lang-switch" aria-label="Language version">
+    <a href="../lipa-sortiment.html" class="lang-link" lang="sk" hreflang="sk">SK</a>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <span class="lang-current" aria-current="true">EN</span>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="article-hero" id="main-content">
+  <div class="article-hero-inner">
+    <a href="lipa.html" class="blog-back">← Back to Lipa</a>
+    <span class="article-category">Lipa</span>
+    <h1>What you could buy at Lipa</h1>
+    <div class="article-meta">
+      <span>Anna Lockwoodová</span>
+      <span class="article-meta-dot"></span>
+      <span>December 2026</span>
+      <span class="article-meta-dot"></span>
+      <span>6 min read</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+
+  <p>Reading about Lipa in old issues of Živena, I kept coming back to one simple question: what would I have seen if I had opened the door of its shop in Martin more than a hundred years ago? The answer is surprisingly detailed, because Živena not only described Lipa's goods but also printed photographs of them, and often their prices too.</p>
+
+  <p>It began with small things. In the autumn of 1910, Lipa's first goods were bobbin lace, insertions, squares, rings, leaves and ovals to be sewn into linen. It kept sample books of them with prices, which it sent to customers on request and which they returned after a few days. Anyone who wished could send in their own fabric, pattern and colours, and Lipa would have the embroidery made to order; today we would say it was something of a mail-order business.</p>
+
+  <p>By March 1911 it had its own shop, and Živena guides its readers through it as if it were an exhibition. In the children's section there were bonnets, swaddling bands, aprons and dresses, both ready-made and simply cut to pattern. Ladies could choose from batiste and tulle blouses, theatre caps, delicate scarves, parasols, gold-embroidered belts and hair ornaments; and brides could put together an entire trousseau here, from bed sets and tablecloths to curtains. Gentlemen were not forgotten either, with a large selection of embroidered shirt fronts.</p>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.575">
+      <img src="../zivena-mapa/detske-cepceky-1912.webp" alt="Children&#x27;s bonnets in coloured silk" width="1068" height="678" loading="lazy" decoding="async">
+      <figcaption>Children's bonnets in coloured silk. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:2c5452da-2256-4a36-93ba-370c08b6f092" target="_blank" rel="noopener noreferrer">Živena 1912, no. 7, p. 219</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.716">
+      <img src="../zivena-mapa/decky-na-tyle-1912.webp" alt="Doilies embroidered on tulle" width="1268" height="739" loading="lazy" decoding="async">
+      <figcaption>Doilies embroidered on tulle. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:04238c3c-e2e1-417e-8e98-4fddad470626" target="_blank" rel="noopener noreferrer">Živena 1912, no. 7, p. 217</a></figcaption>
+    </figure>
+  </div>
+
+  <p>I was surprised to find that Lipa was not only about embroideries. It also sold baskets, wooden goods, toys and painted ceramics, and it was happy to supply customers with fabrics and cotton threads so that they could embroider for themselves. A photograph from 1912 shows its ceramics store: jugs, vases, bowls and plates crammed side by side, with an ordinary ladder behind them.</p>
+
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:1.360">
+      <img src="../zivena-mapa/keramicky-sklad-lipy-1912.webp" alt="Lipa&#x27;s ceramics store" width="1292" height="950" loading="lazy" decoding="async">
+      <figcaption>Lipa's ceramics store. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:04238c3c-e2e1-417e-8e98-4fddad470626" target="_blank" rel="noopener noreferrer">Živena 1912, no. 7, p. 217</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Behind the embroideries there was always a particular region. The Prešporok county (the area around today's Bratislava) was represented by the finest tulle work, the Nitra county by its own distinctive embroidery, and the Zvolen county by old patterns from Slatina, Detva and Očová. In 1914 Živena printed three scarves on a single page, with Piešťany, Hradište and Slatina embroidery; look at them for a little while and you really do begin to see the differences.</p>
+
+  <div class="foto-rad foto-rad--3">
+    <figure class="article-figure" style="--pomer:0.842">
+      <img src="../zivena-mapa/sal-piestanska-vysivka-1914.webp" alt="Piešťany embroidery" width="497" height="590" loading="lazy" decoding="async">
+      <figcaption>Piešťany embroidery. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, no. 2, p. 63</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:0.808">
+      <img src="../zivena-mapa/sal-hradistska-vysivka-1914.webp" alt="Hradište embroidery" width="539" height="667" loading="lazy" decoding="async">
+      <figcaption>Hradište embroidery. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, no. 2, p. 63</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:0.760">
+      <img src="../zivena-mapa/sal-slatinska-vysivka-1914.webp" alt="Slatina embroidery" width="475" height="625" loading="lazy" decoding="async">
+      <figcaption>Slatina embroidery. <a href="https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460" target="_blank" rel="noopener noreferrer">Živena 1914, no. 2, p. 63</a></figcaption>
+    </figure>
+  </div>
+
+  <p>From January 1913 Lipa had its own column in Živena, and with it something like an illustrated catalogue. The pictures carried numbers that could be used for ordering. An embroidered belt cost between 4 and 20 crowns, a small collar 7 to 8, a larger collar 9, a tulle scarf embroidered in silk from 60 crowns, and blouses between 32 and 70. These were not cheap goods; a full year's subscription to Živena cost 4 crowns at the time, and a share in Lipa had a nominal value of 25 crowns. Right at the start, however, the column warns that items are not always in stock, that delivery dates cannot be given precisely and that the price varies with the season in which a piece is made:</p>
+
+  <div class="article-pull-quote">
+    "This is the most unpleasant side of trading in the artistic work of our people, and yet it is exactly what characterises it."
+    <cite>Lipa column, Živena, 1913, no. 1</cite>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.369">
+      <img src="../zivena-mapa/bluzka-vzor-712-1913.webp" alt="Blouse, pattern 712, 70 crowns" width="627" height="458" loading="lazy" decoding="async">
+      <figcaption>Blouse, pattern 712, 70 crowns. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb?page=uuid:62abe0ca-3c68-489e-9429-82f5d9a16bb7" target="_blank" rel="noopener noreferrer">Živena 1913, no. 4, p. 126</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.367">
+      <img src="../zivena-mapa/bluzka-vzor-780-1913.webp" alt="Blouse, pattern 780, 60 crowns" width="670" height="490" loading="lazy" decoding="async">
+      <figcaption>Blouse, pattern 780, 60 crowns. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb?page=uuid:2f2dfe13-af46-471b-b900-57d2c375e2f6" target="_blank" rel="noopener noreferrer">Živena 1913, no. 4, p. 128</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.369">
+      <img src="../zivena-mapa/bluzka-vzor-717-1913.webp" alt="Blouse, pattern 717, 42 crowns" width="809" height="591" loading="lazy" decoding="async">
+      <figcaption>Blouse, pattern 717, 42 crowns. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb" target="_blank" rel="noopener noreferrer">Živena 1913, no. 4, p. 127</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.372">
+      <img src="../zivena-mapa/bluzka-vzor-708-1913.webp" alt="Blouse, pattern 708, 32 crowns" width="668" height="487" loading="lazy" decoding="async">
+      <figcaption>Blouse, pattern 708, 32 crowns. <a href="https://dikda.snk.sk/view/uuid:3827eafe-8f42-4a82-8152-84ca12245acb" target="_blank" rel="noopener noreferrer">Živena 1913, no. 4, p. 127</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.171">
+      <img src="../zivena-mapa/golier-vzor-541-1913.webp" alt="Collar, pattern 541, 9 crowns" width="540" height="461" loading="lazy" decoding="async">
+      <figcaption>Collar, pattern 541, 9 crowns. <a href="https://dikda.snk.sk/view/uuid:27a2c087-a2b3-4a0d-a523-b6642270e8ec?page=uuid:dc299b36-22e5-4a58-851f-5f45cd7d8404" target="_blank" rel="noopener noreferrer">Živena 1913, no. 3, p. 94</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.310">
+      <img src="../zivena-mapa/garnitura-vzor-540-1913.webp" alt="Set, pattern 540, 18 crowns" width="579" height="442" loading="lazy" decoding="async">
+      <figcaption>Set, pattern 540, 18 crowns. <a href="https://dikda.snk.sk/view/uuid:27a2c087-a2b3-4a0d-a523-b6642270e8ec?page=uuid:47e25cdf-8fc5-4da8-9670-c891c9441611" target="_blank" rel="noopener noreferrer">Živena 1913, no. 3, p. 95</a></figcaption>
+    </figure>
+  </div>
+
+  <p>What I like most is that Lipa did not want to leave folk embroidery lying in a chest. In 1913 the column recommends a loose blouse with a tie made of Slovak ribbon for girls playing tennis, a morning cap in the style of peasant caps for housewives, and a cover of embroidered tulle for the baby carriage. Embroidery was meant to have a place in the home as well, on curtains, tablecloths and cushions. A year later Lipa already had combing capes in stock, along with small collars of bobbin lace in silver and gold thread, and it was taking orders for embroidered fans. Before Christmas 1913 it even addressed the men: they should not buy useless things but embroidery, and if they did not know what to choose, Lipa would advise them or send a few pieces to pick from.</p>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:1.273">
+      <img src="../zivena-mapa/prikryvka-na-kocik-1913.webp" alt="Tulle cover for a baby carriage" width="551" height="433" loading="lazy" decoding="async">
+      <figcaption>Tulle cover for a baby carriage. <a href="https://dikda.snk.sk/view/uuid:c63e507c-ecfb-47d1-9d79-5a092b9ffd67?page=uuid:3c5c1a8d-1908-40c9-83c8-9e71fac69204" target="_blank" rel="noopener noreferrer">Živena 1913, no. 10, p. 327</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.533">
+      <img src="../zivena-mapa/farebna-prikryvka-1913.webp" alt="Colourful decorative cover" width="636" height="415" loading="lazy" decoding="async">
+      <figcaption>Colourful decorative cover. <a href="https://dikda.snk.sk/view/uuid:c63e507c-ecfb-47d1-9d79-5a092b9ffd67?page=uuid:3c5c1a8d-1908-40c9-83c8-9e71fac69204" target="_blank" rel="noopener noreferrer">Živena 1913, no. 10, p. 327</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="foto-rad foto-rad--2">
+    <figure class="article-figure" style="--pomer:0.760">
+      <img src="../zivena-mapa/slatinska-stora-saly-1913.webp" alt="Slatina curtain, Prešporok scarves, doilies and belts" width="689" height="907" loading="lazy" decoding="async">
+      <figcaption>Slatina curtain, Prešporok scarves, doilies and belts. <a href="https://dikda.snk.sk/view/uuid:f81277c3-d9c3-4d38-b436-5fef667e28c6?page=uuid:57b6a056-3f1b-46ba-a2d1-79827916ce6d" target="_blank" rel="noopener noreferrer">Živena 1913, no. 11, p. 358</a></figcaption>
+    </figure>
+    <figure class="article-figure" style="--pomer:1.049">
+      <img src="../zivena-mapa/milieu-krizikova-vysivka-1912.webp" alt="Table centre, cross-stitch and drawn-thread embroidery" width="827" height="788" loading="lazy" decoding="async">
+      <figcaption>Table centre, cross-stitch and drawn-thread embroidery. <a href="https://dikda.snk.sk/view/uuid:c426302b-a5d0-474d-8f7e-3c6c79689d91?page=uuid:f82a60d5-9ca1-4f7c-9a34-16d105c26731" target="_blank" rel="noopener noreferrer">Živena 1912, no. 7, p. 221</a></figcaption>
+    </figure>
+  </div>
+
+  <p>From 1913 the range also included Czech bobbin lace from Antonín Koblic of Vamberk, and Lipa made no secret of where it came from. An advertisement from June 1914 shows how far its range had come in less than four years; alongside lace, blouses and children's dresses it lists church vestments, ceramics and wooden goods, and beneath it all the assurance: "All guaranteed handmade folk work!"</p>
+
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:0.823">
+      <img src="../zivena-mapa/inzerat-lipy-1914.webp" alt="Advertisement for Lipa" width="746" height="906" loading="lazy" decoding="async">
+      <figcaption>Advertisement for Lipa. <a href="https://dikda.snk.sk/view/uuid:861db1c8-5293-4c07-80e7-da3c024b67ff?page=uuid:bb283d0d-3392-45fd-982d-d38cebd0a049" target="_blank" rel="noopener noreferrer">Živena 1914, no. 6, p. 194</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Not even the war put an end to this variety. The exhibition in Liptovský Mikuláš in 1916 had tablecloths, tulle scarves, curtains, blouses, children's dresses, Piešťany caps and fans. A year later, however, Lipa expected production of white goods, until then the most common, to stagnate, and wanted to concentrate more on colourful pieces, folk costume pieces and bobbin lace.</p>
+
+  <div class="foto-rad foto-rad--1">
+    <figure class="article-figure" style="--pomer:2.092">
+      <img src="../zivena-mapa/vystavka-liptovsky-mikulas-1916.webp" alt="Lipa exhibition in Liptovský Mikuláš" width="1092" height="522" loading="lazy" decoding="async">
+      <figcaption>Lipa exhibition in Liptovský Mikuláš. <a href="https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:3412b480-49d3-48b1-983e-3d701b023b18" target="_blank" rel="noopener noreferrer">Živena 1916, no. 7–8, p. 160</a></figcaption>
+    </figure>
+  </div>
+
+  <p>Among the things left by Anna Šenšelová there is also a silver bobbin lace collar; I may never find out whether it passed over Lipa's counter, but according to Živena it always kept collars just like it in stock. And in February 1914 the magazine says something about Lipa's embroidery that I would gladly put my name to today:</p>
+
+  <div class="article-pull-quote">
+    "… it is made with such care that even after years its owner takes the same joy in it, and it does not lose its value."
+    <cite>Lipa column, Živena, 1914, no. 2</cite>
+  </div>
+
+  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
+
+  <p>Whenever I look at the old photographs of Lipa's work, I never cease to be amazed by the painstaking labour of these women, who were ordinary peasant women and yet, with their work-worn hands, managed to create such precise and perfect works of art. That is why I also admire the whole business concept of Lipa. In every one of its products, in every article in Živena and in every strategic step it took over the years, you can feel that at the heart of it all is the Slovak woman, with her work, her patience, her love and her talent. These breathtaking pieces are the result.</p>
+
+  <p class="article-zdroje">Sources: Živena, vol. 1 (1910), no. 11; vol. 2 (1911), no. 3; vol. 3 (1912), no. 7; vol. 4 (1913), nos. 1, 3 to 6 and 10 to 12; vol. 5 (1914), nos. 2, 3, 5 and 6; vol. 7 (1916), no. 7/8; vol. 8 (1917), no. 4/6. Quotations translated from Slovak. Images: Slovak National Library, DIKDA, dikda.snk.sk; details from the scans, photographer not credited.</p>
+
+</article>
+
+<nav class="article-footer-nav" aria-label="Article navigation">
+  <a href="lipa.html">← The story of Lipa</a>
+  <a href="mapa-spomienok.html">Embroidery Map →</a>
+</nav>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-col-title">Story</p>
+      <ul class="footer-links">
+        <li><a href="anna-senselova.html">Anna Šenšelová</a></li>
+        <li><a href="anna-lockwoodova.html">Anna Lockwoodová</a></li>
+        <li><a href="lipa.html">Lipa</a></li>
+        <li><a href="zivena.html">Živena</a></li>
+      </ul>
+    </div>
+    <div class="footer-col-center">
+      <div class="footer-name">Anna Šenšelová</div>
+      <svg viewBox="0 0 180 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:180px; display:block; margin:0 auto 0.8rem; opacity:0.3;">
+        <line x1="0" y1="15" x2="180" y2="15" stroke="#D4AF37" stroke-width="0.7"/>
+        <circle cx="90" cy="15" r="5" fill="none" stroke="#D4AF37" stroke-width="1"/>
+        <circle cx="60" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="120" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="30" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+        <circle cx="150" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+      </svg>
+      <p class="footer-tagline">Created with love and respect for past generations.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61589073868829" target="_blank" rel="noopener noreferrer" aria-label="Map of Memories on Facebook">Facebook</a>
+        <span class="footer-social-sep">·</span>
+        <a href="https://www.instagram.com/mapa_spomienok?utm_source=qr&igsh=MWNubXJqazdpeGR6ZA==" target="_blank" rel="noopener noreferrer" aria-label="Map of Memories on Instagram">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Gallery &amp; Map</p>
+      <ul class="footer-links">
+        <li><a href="galeria-vysiviek.html">Embroidery Collection</a></li>
+        <li><a href="galeria-ludove.html">Folk Embroideries &amp; Dress</a></li>
+        <li><a href="galeria-babik.html">Folk costume dolls</a></li>
+        <li><a href="mapa-spomienok.html">Embroidery Map</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="spojme-sa.html">Get in touch</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:inherit;opacity:0.7;text-decoration:none;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">senselovaanna@gmail.com</a></p>
+  <p style="margin-top:0.5rem;"><button class="footer-gdpr-link" onclick="document.getElementById('gdpr-modal').classList.add('open')">Privacy policy</button></p>
+  <p class="footer-disclaimer">The collection of embroideries, dolls and the estate of the Šenšel family is not my personal property. It is the heritage of the entire family. Embroideries, dolls and folk costumes are not for sale.</p>
+</footer>
+
+<script>
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('nav-menu');
+    if (!hamburger || !navMenu) return;
+    function isMobile() { return window.innerWidth <= 768; }
+    function closeAllDropdowns() { navMenu.querySelectorAll('.dropdown').forEach(function(d) { d.classList.remove('open','dropdown-open'); }); }
+    function closeMenu() { navMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); closeAllDropdowns(); }
+    hamburger.addEventListener('click', function() { var isOpen = navMenu.classList.toggle('open'); hamburger.classList.toggle('open', isOpen); hamburger.setAttribute('aria-expanded', String(isOpen)); });
+    navMenu.querySelectorAll('li > a').forEach(function(link) {
+      link.addEventListener('click', function(e) { var li = this.closest('li'); var dd = li.querySelector('.dropdown'); if (dd && isMobile()) { e.preventDefault(); dd.classList.toggle('open'); navMenu.querySelectorAll('.dropdown.open').forEach(function(d) { if (d !== dd) d.classList.remove('open'); }); } else if (!dd) { closeMenu(); } });
+    });
+    navMenu.querySelectorAll('.dropdown a').forEach(function(a) { a.addEventListener('click', function() { closeMenu(); }); });
+    navMenu.querySelectorAll('li').forEach(function(li) { var dd = li.querySelector('.dropdown'); if (!dd) return; var timer; li.addEventListener('mouseenter', function() { if (isMobile()) return; clearTimeout(timer); dd.classList.add('dropdown-open'); }); li.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); dd.addEventListener('mouseenter', function() { clearTimeout(timer); }); dd.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); });
+    document.addEventListener('click', function(e) { if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu(); });
+    window.addEventListener('resize', function() { if (!isMobile()) { closeMenu(); closeAllDropdowns(); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path) a.classList.add('active'); });
+  })();
+
+  document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || link.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(function() { window.location.href = href; }, 340);
+  });
+  window.addEventListener('pageshow', function(e) { if (e.persisted) { document.body.classList.remove('page-leaving'); } });
+
+
+  (function() {
+    var bar = document.getElementById('readingProgress');
+    if (!bar) return;
+    function upd() { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h > 0 ? Math.min(window.scrollY/h*100,100) : 0) + '%'; }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  })();
+</script>
+
+<!-- GDPR Modal -->
+<div class="gdpr-overlay" id="gdpr-modal" role="dialog" aria-modal="true" aria-labelledby="gdpr-title">
+  <div class="gdpr-box">
+    <button class="gdpr-close" onclick="document.getElementById('gdpr-modal').classList.remove('open')" aria-label="Close">✕</button>
+    <h2 id="gdpr-title">Privacy Policy</h2>
+    <p><strong>Website operator:</strong> Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:var(--red);">senselovaanna@gmail.com</a></p>
+    <p>This is a non-commercial informational website created in my free time. No commercial obligations arise from it.</p>
+    <p><strong>Contact form:</strong> If you write to me via the contact form, I process the following data: your name, email address and message text. These are used solely to reply to you. Messages are processed by Formspree, Inc. (USA) as a technical processor. Data is not used for any other purpose and will be deleted after our correspondence is concluded.</p>
+    <p><strong>Newsletter:</strong> If you subscribe to the newsletter, I store your email address solely to send you updates about this website. You may unsubscribe at any time by writing to senselovaanna@gmail.com. Email addresses are processed via Formspree, Inc. (USA).</p>
+    <p><strong>Your rights:</strong> You have the right to request access to your data, its correction or deletion. Simply write to the email address above.</p>
+    <p><strong>Cookies:</strong> This website does not use tracking or analytics cookies, so a cookie consent banner is not required. Forms are processed by Formspree, which may use technical cookies necessary for the operation of its service. Fonts are hosted directly on this server.</p>
+  </div>
+</div>
+<script>
+  document.getElementById('gdpr-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('gdpr-modal').classList.remove('open'); });
+</script>
+<script>
+  /* Figure shutter reveal — fires once per figure as it enters the viewport */
+  (function () {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    var figures = document.querySelectorAll('.article-figure');
+    if (!figures.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var fig = entry.target;
+        io.unobserve(fig);
+
+        /* Phase 1 — shutter sweeps in (red-gold overlay covers image) */
+        fig.classList.add('shutter-in');
+
+        /* Phase 2 — shutter sweeps out (image revealed underneath) */
+        setTimeout(function () {
+          fig.classList.add('shutter-out');
+        }, 560);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+
+    figures.forEach(function (fig) { io.observe(fig); });
+  }());
+</script>
+<script src="../cookie-consent.js"></script>
+</body>
+</html>
