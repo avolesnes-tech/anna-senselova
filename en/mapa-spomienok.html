@@ -176,7 +176,9 @@
   stroke-dasharray: 3.6 2.3; stroke-linecap: round;
   transition: fill 0.35s ease;
 }
-.region.has-places { fill: var(--linen-deep); }
+.region { cursor: pointer; }
+.region.has-lipa { fill: var(--linen-deep); }
+.region:hover { fill: #EBDCBB; }
 .region.is-lit { fill: #E2CC9F; }
 .kraj-label {
   font-family: 'Cinzel', serif; fill: #8A7350; opacity: 0.45;
@@ -201,6 +203,10 @@
 .pin.is-active .pin-ring { fill: var(--red); }
 .pin.is-active .pin-x { stroke: #fff; }
 .pin:focus-visible .pin-ring { stroke: var(--gold-dark); stroke-width: 2.8; }
+/* miesto známe len z fotografie v Živene */
+.pin--zivena .pin-ring, .pin--zivena .pin-x { stroke: var(--gold-dark); }
+.pin--zivena.is-active .pin-ring { fill: var(--gold-dark); }
+.pin--zivena.is-active .pin-x { stroke: #fff; }
 @keyframes stitchIn { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
   .mapa-platno.is-stitching .pin-anim { opacity: 0; }
@@ -221,6 +227,9 @@
   transform: translate(-50%,-50%) rotate(45deg);
 }
 .legenda-stitch::after { transform: translate(-50%,-50%) rotate(-45deg); }
+.legenda-stitch--zivena { border-color: var(--gold-dark); }
+.legenda-stitch--zivena::before, .legenda-stitch--zivena::after { background: var(--gold-dark); }
+.legenda-region { width: 18px; height: 12px; background: var(--linen-deep); border: 1px dashed var(--thread); }
 .legenda-lipa {
   display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none;
   font-family: 'Pinyon Script', cursive; font-size: 0.95rem; line-height: 1; color: var(--gold-dark);
@@ -274,6 +283,20 @@
 .kus-foto .legenda-lipa { position: absolute; top: 6px; right: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
 .kus-nazov { display: block; font-size: 0.98rem; line-height: 1.3; margin-top: 0.45rem; }
 .kus-meta { display: block; font-family: 'Cinzel', serif; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin-top: 0.25rem; }
+
+/* fotografie zo Živeny a opisy regiónov */
+.vitrina-sekcia { font-family: 'Cinzel', serif; font-weight: 400; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dark); margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px dashed rgba(176,138,58,0.45); }
+.kusy-grid--zivena .kus-foto { aspect-ratio: 3 / 4; }
+.kusy-grid--zivena .kus-foto img { object-position: 50% 20%; filter: sepia(18%); }
+.kusy-grid--zivena .kus-meta { font-family: 'Cormorant Garamond', serif; font-size: 0.86rem; letter-spacing: 0; text-transform: none; color: #6b5a3a; line-height: 1.35; }
+.region-odkaz { font-family: 'Cormorant Garamond', serif; font-size: 1rem; background: none; border: 0; padding: 0; margin-top: 0.7rem; color: var(--red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.region-odkaz:focus-visible, .region-pramen a:focus-visible, .regiony-detail summary:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+.region-pramen { font-size: 0.95rem; line-height: 1.55; color: #555; margin-top: 0.9rem; }
+.region-pramen--pod { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed rgba(176,138,58,0.45); }
+.vitrina-sekcia + .kusy-grid { margin-top: 0.8rem; }
+.region-pramen a { color: var(--red); text-underline-offset: 3px; }
+.regiony-detail { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px dashed rgba(176,138,58,0.45); }
+.regiony-detail summary { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dark); cursor: pointer; }
 
 .vitrina-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed rgba(176,138,58,0.45); }
 .vitrina-nav button {
@@ -456,7 +479,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
       <a href="galeria-vysiviek.html" class="btn-ghost">Embroidery sampler</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><span class="stat-num">12</span><span class="stat-lbl">places on the map</span></div>
+      <div class="hero-stat"><span class="stat-num">16</span><span class="stat-lbl">places on the map</span></div>
       <span class="stat-dot" aria-hidden="true">·</span>
       <div class="hero-stat"><span class="stat-num">29</span><span class="stat-lbl">pieces from the collection</span></div>
       <span class="stat-dot" aria-hidden="true">·</span>
@@ -496,7 +519,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
     <p class="section-label">Where it was embroidered</p>
     <h2 id="mapa-h2" class="mapa-title">Slovakia, embroidered region by region</h2>
     <div class="gold-line"></div>
-    <p class="mapa-lead">Each stitch on the map marks a place where a piece from our family collection comes from. Click it to see what was embroidered there.</p>
+    <p class="mapa-lead">A red stitch marks a place where a piece from our family collection comes from, a gold stitch a place we know from photographs in the Živena magazine of the time. Click a stitch or a region to see what was embroidered there.</p>
   </header>
 
   <div class="mapa-layout">
@@ -562,27 +585,33 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
       </svg>
       <figcaption class="mapa-poznamka">
         <span class="legenda"><span class="legenda-stitch" aria-hidden="true"></span>place of origin</span>
+        <span class="legenda"><span class="legenda-stitch legenda-stitch--zivena" aria-hidden="true"></span>photograph from Živena</span>
+        <span class="legenda"><span class="legenda-region" aria-hidden="true"></span>Živena mentions Lipa here</span>
         <span class="legenda"><span class="legenda-lipa" aria-hidden="true">L</span>Lipa workshop: piece inspired by the region</span>
-        <span class="mapa-poznamka-text">The map shows only the places our family collection comes from. Lipa worked with embroiderers from all over Slovakia, so this map is only a small fragment of a much richer whole.</span>
+        <span class="mapa-poznamka-text">The map shows the places the pieces of the Šenšel family collection come from, and places from photographs in the Živena magazine. The region descriptions are based on the volumes of Živena from 1910 to 1920. Lipa worked with embroiderers from all over Slovakia, so this map is only a small fragment of a much richer whole.</span>
       </figcaption>
     </figure>
 
     <aside class="vitrina" id="vitrina" aria-live="polite">
       <noscript>
-        <p class="vitrina-text">JavaScript is needed to show the interactive map. You can browse the embroideries in the <a href="galeria-vysiviek.html">embroidery sampler</a>.</p>
+        <p class="vitrina-text">The interactive map needs JavaScript. You can browse the embroideries in the <a href="galeria-vysiviek.html">embroidery sampler</a>.</p>
         <ul class="noscript-list">
       <li><strong>Vajnory · Chorvátsky Grob · Viničné</strong> (Bratislava Region): Bobbin lace in metal and silk thread and a long band embroidered in gold thread from around Vajnory, Chorvátsky Grob and Viničné.</li>
-      <li><strong>Trnava a okolie</strong> (Trnava Region): Embroidery from women&#x27;s sleeves from around Trnava: satin stitch, cutwork and drawn-thread work (gatry).</li>
-      <li><strong>Cífer</strong> (Trnava Region): Men&#x27;s sleeves from around Cífer embroidered in thick woollen yarn (haras or kamrhól), bobbin lace and cross-stitch.</li>
-      <li><strong>Šoporňa</strong> (Trnava Region): Embroidery from women&#x27;s sleeves from Šoporňa, with geometric motifs. An older woman&#x27;s or mourning costume.</li>
+      <li><strong>Trnava and surroundings</strong> (Trnava Region): Embroidery from women's sleeves from around Trnava: satin stitch, cutwork and drawn-thread work (gatry).</li>
+      <li><strong>Cífer</strong> (Trnava Region): Men's sleeves from around Cífer embroidered in thick woollen yarn (haras or kamrhól), bobbin lace and cross-stitch.</li>
+      <li><strong>Šoporňa</strong> (Trnava Region): Embroidery from women's sleeves from Šoporňa, with geometric motifs. An older woman's or mourning costume.</li>
       <li><strong>Piešťany</strong> (Trnava Region): A folk costume doll from the estate of the Šenšel family.</li>
       <li><strong>Hradište pod Vrátnom</strong> (Trnava Region): Bonnet embroidery from Hradište pod Vrátnom. Satin stitch, embroidery with bouillon wire.</li>
-      <li><strong>Bošáca · Moravské Lieskové</strong> (Trenčín Region): Embroidery from women&#x27;s shoulder pieces, collars and cuffs from the Bošáca, Moravské Lieskové and Horné Srnie area. Satin stitch, metal and silk thread, including pieces from an older woman&#x27;s or mourning costume.</li>
-      <li><strong>Trenčín · Trenčianska Teplá</strong> (Trenčín Region): Embroidery from the shoulder pieces of women&#x27;s sleeves from Trenčianska Teplá and around Trenčín. Satin stitch and cutwork with peacock motifs, cross-stitch.</li>
-      <li><strong>Púchovská dolina</strong> (Trenčín Region): Embroidery from women&#x27;s sleeves from the Púchov valley. Embroidered in wool, satin stitch.</li>
-      <li><strong>Čičmany · Mojtín · Zliechov</strong> (Žilina and Trenčín Regions): Čičmany embroidery on the shoulder pieces of women&#x27;s sleeves and a collar from an older woman&#x27;s or widow&#x27;s costume, and cross-stitch from the Mojtín / Starý Zliechov area.</li>
+      <li><strong>Bošáca · Moravské Lieskové</strong> (Trenčín Region): Embroidery from women's shoulder pieces, collars and cuffs from the Bošáca, Moravské Lieskové and Horné Srnie area. Satin stitch, metal and silk thread, including pieces from an older woman's or mourning costume.</li>
+      <li><strong>Trenčín · Trenčianska Teplá</strong> (Trenčín Region): Embroidery from the shoulder pieces of women's sleeves from Trenčianska Teplá and around Trenčín. Satin stitch and cutwork with peacock motifs, cross-stitch.</li>
+      <li><strong>Púchov valley</strong> (Trenčín Region): Embroidery from women's sleeves from the Púchov valley. Embroidered in wool, satin stitch.</li>
+      <li><strong>Čičmany · Mojtín · Zliechov</strong> (Žilina and Trenčín Regions): Čičmany embroidery on the shoulder pieces of women's sleeves and a collar from an older woman's or widow's costume, and cross-stitch from the Mojtín / Starý Zliechov area.</li>
       <li><strong>Námestovo · Orava</strong> (Žilina Region): A folk costume doll from the estate of the Šenšel family.</li>
       <li><strong>Detva · Podpoľanie</strong> (Banská Bystrica Region): Work from the Lipa workshop inspired by the ornament of Podpoľanie, including a decorative doily made with the tambour (krivá ihla) technique.</li>
+      <li><strong>Kopčany</strong> (Trnava Region): In 1917 Živena published a photograph of a girl from Kopčany in folk costume. Our family collection has no piece from this village, but the photograph shows how a sleeve, an apron and a headscarf were decorated in Záhorie.</li>
+      <li><strong>Osada in Liptov</strong> (Žilina Region): Živena mentions the embroiderers of Osada in its report on Lipa's exhibition in Liptovský Mikuláš in 1916. They took their patterns straight from the nature around them, so they embroidered the little apples they knew well and avoided grapes. The photographer Pavel Socháň captured them at work.</li>
+      <li><strong>Lešť</strong> (Banská Bystrica Region): A girl from Lešť in Novohrad in folk costume, as Živena published her in 1916.</li>
+      <li><strong>Dačov Lom</strong> (Banská Bystrica Region): At Lipa's exhibition in Liptovský Mikuláš in 1916, the shirt fronts from Dačov Lom caught everyone's eye. Their cross-stitches were so tiny that the writer could not imagine finer ones.</li>
         </ul>
       </noscript>
     </aside>
@@ -715,8 +744,9 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','wa
 </div>
 
 <script>
-window.MAPA_PLACES = [{"id": "vajnory", "name": "Vajnory · Chorvátsky Grob · Viničné", "lat": 48.235, "lng": 17.27, "regions": ["ER-bratislava"], "kraj": "Bratislava Region", "text": "Bobbin lace in metal and silk thread and a long band embroidered in gold thread from around Vajnory, Chorvátsky Grob and Viničné.", "items": [{"t": "Viničné/Chorvátsky Grob", "img": "../vysivky1/vajnory_metraz1.webp", "href": "galeria-vysiviek.html#kus-30", "lipa": false}, {"t": "Kovová čipka", "img": "../vysivky1/kovova_cipka1.webp", "href": "galeria-vysiviek.html#kus-19", "lipa": true}, {"t": "Oranžová krajka", "img": "../vysivky1/oranzova_krajka1.webp", "href": "galeria-vysiviek.html#kus-23", "lipa": false}]}, {"id": "trnava", "name": "Trnava a okolie", "lat": 48.377, "lng": 17.588, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "Embroidery from women's sleeves from around Trnava: satin stitch, cutwork and drawn-thread work (gatry).", "items": [{"t": "Biela výrezová výšivka — okolie Trnavy", "img": "../vysivky1/biela_dierkova1.webp", "href": "galeria-vysiviek.html#kus-0", "lipa": false}, {"t": "Šitá čipka", "img": "../vysivky1/biele_gatre1.webp", "href": "galeria-vysiviek.html#kus-1", "lipa": false}, {"t": "Biely límec", "img": "../vysivky1/biely_limec1.webp", "href": "galeria-vysiviek.html#kus-2", "lipa": true}]}, {"id": "cifer", "name": "Cífer", "lat": 48.317, "lng": 17.49, "regions": [], "kraj": "Trnava Region", "text": "Men's sleeves from around Cífer embroidered in thick woollen yarn (haras or kamrhól), bobbin lace and cross-stitch.", "items": [{"t": "Výšivka z rukávov — okolie Cífera", "img": "../vysivky1/cifer_haras1.webp", "href": "galeria-vysiviek.html#kus-11", "lipa": false}, {"t": "Rukáv z okolia Cífera", "img": "../vysivky1/cifer_rukav1.webp", "href": "galeria-vysiviek.html#kus-12", "lipa": false}, {"t": "Boy's folk shirt", "img": "../iny%20odev/Kosela_Cifer_1.webp", "href": "galeria-ludove.html#kus-0", "lipa": false}]}, {"id": "soporna", "name": "Šoporňa", "lat": 48.25, "lng": 17.81, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "Embroidery from women's sleeves from Šoporňa, with geometric motifs. An older woman's or mourning costume.", "items": [{"t": "Šoporňa", "img": "../vysivky1/soporna_1.webp", "href": "galeria-vysiviek.html#kus-26", "lipa": false}]}, {"id": "piestany", "name": "Piešťany", "lat": 48.59, "lng": 17.83, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "A folk costume doll from the estate of the Šenšel family.", "items": [{"t": "Folk Costume Doll, Piešťany", "img": "../babika2a.webp", "href": "galeria-babik.html#kus-0", "lipa": false}]}, {"id": "hradiste", "name": "Hradište pod Vrátnom", "lat": 48.63, "lng": 17.49, "regions": [], "kraj": "Trnava Region", "text": "Bonnet embroidery from Hradište pod Vrátnom. Satin stitch, embroidery with bouillon wire.", "items": [{"t": "Hradište", "img": "../vysivky1/hradiste1.webp", "href": "galeria-vysiviek.html#kus-18", "lipa": false}]}, {"id": "bosaca", "name": "Bošáca · Moravské Lieskové", "lat": 48.83, "lng": 17.84, "regions": [], "kraj": "Trenčín Region", "text": "Embroidery from women's shoulder pieces, collars and cuffs from the Bošáca, Moravské Lieskové and Horné Srnie area. Satin stitch, metal and silk thread, including pieces from an older woman's or mourning costume.", "items": [{"t": "Bošáca/Moravské Lieskové", "img": "../vysivky1/bosaca_set1.webp", "href": "galeria-vysiviek.html#kus-6", "lipa": false}, {"t": "Bošáca/Moravské Lieskové", "img": "../vysivky1/bosaca_zlta1.webp", "href": "galeria-vysiviek.html#kus-7", "lipa": false}, {"t": "Bošáca/Moravské Lieskové", "img": "../vysivky1/bosaca_metraz1.webp", "href": "galeria-vysiviek.html#kus-5", "lipa": false}, {"t": "Oblasť Bošáca/Moravské Lieskové/Horné Srnie", "img": "../vysivky1/horne_srnie1.webp", "href": "galeria-vysiviek.html#kus-17", "lipa": false}, {"t": "Folk Costume Doll, Moravské Lieskové", "img": "../babika5a.webp", "href": "galeria-babik.html#kus-3", "lipa": false}]}, {"id": "trencin", "name": "Trenčín · Trenčianska Teplá", "lat": 48.91, "lng": 18.08, "regions": ["ER-stredne-povazie"], "kraj": "Trenčín Region", "text": "Embroidery from the shoulder pieces of women's sleeves from Trenčianska Teplá and around Trenčín. Satin stitch and cutwork with peacock motifs, cross-stitch.", "items": [{"t": "Trenčianska Teplá", "img": "../vysivky1/trencianska_tepla1.webp", "href": "galeria-vysiviek.html#kus-28", "lipa": false}, {"t": "Výšivky z okolia Trenčína", "img": "../vysivky1/trencin_1.webp", "href": "galeria-vysiviek.html#kus-29", "lipa": false}, {"t": "Larger blue-and-red shirt", "img": "../iny%20odev/Vacsia_kosela_modracervena1.webp", "href": "galeria-ludove.html#kus-3", "lipa": true}]}, {"id": "puchov", "name": "Púchovská dolina", "lat": 49.12, "lng": 18.33, "regions": [], "kraj": "Trenčín Region", "text": "Embroidery from women's sleeves from the Púchov valley. Embroidered in wool, satin stitch.", "items": [{"t": "Púchovská dolina", "img": "../vysivky1/puchov_1.webp", "href": "galeria-vysiviek.html#kus-24", "lipa": false}]}, {"id": "cicmany", "name": "Čičmany · Mojtín · Zliechov", "lat": 48.955, "lng": 18.517, "regions": [], "kraj": "Žilina and Trenčín Regions", "text": "Čičmany embroidery on the shoulder pieces of women's sleeves and a collar from an older woman's or widow's costume, and cross-stitch from the Mojtín / Starý Zliechov area.", "items": [{"t": "Čičmany", "img": "../vysivky1/cicmany_set1.webp", "href": "galeria-vysiviek.html#kus-9", "lipa": false}, {"t": "Čičmany", "img": "../vysivky1/cicmany_metraz1.webp", "href": "galeria-vysiviek.html#kus-8", "lipa": false}, {"t": "Krížiková výšivka", "img": "../vysivky1/cicmany_stare1.webp", "href": "galeria-vysiviek.html#kus-10", "lipa": false}, {"t": "Folk Costume Doll, Čičmany", "img": "../babika3a.webp", "href": "galeria-babik.html#kus-1", "lipa": false}]}, {"id": "orava", "name": "Námestovo · Orava", "lat": 49.405, "lng": 19.48, "regions": ["ER-orava"], "kraj": "Žilina Region", "text": "A folk costume doll from the estate of the Šenšel family.", "items": [{"t": "Folk Costume Doll, Námestovo, Orava", "img": "../babika1a.webp", "href": "galeria-babik.html#kus-4", "lipa": false}]}, {"id": "podpolanie", "name": "Detva · Podpoľanie", "lat": 48.56, "lng": 19.42, "regions": ["ER-podpolanie"], "kraj": "Banská Bystrica Region", "text": "Work from the Lipa workshop inspired by the ornament of Podpoľanie, including a decorative doily made with the tambour (krivá ihla) technique.", "items": [{"t": "Dečka, Detva", "img": "../vysivky1/decka_detva1.webp", "href": "galeria-vysiviek.html#kus-13", "lipa": true}, {"t": "Bordový fragment", "img": "../vysivky1/bordovy_fragment1.webp", "href": "galeria-vysiviek.html#kus-4", "lipa": true}, {"t": "Folk Costume Doll, Podpoľanie", "img": "../babika4a.webp", "href": "galeria-babik.html#kus-2", "lipa": false}]}];
-window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a place", "v_text": "Click a stitch on the map or a place name below.", "v_back": "All places", "v_prev": "Previous", "v_next": "Next", "v_lipa": "Lipa workshop", "v_open": "Open in the gallery", "pieces": ["piece", "pieces", "pieces"], "lang": "en"};
+window.MAPA_PLACES = [{"id": "vajnory", "name": "Vajnory · Chorvátsky Grob · Viničné", "lat": 48.235, "lng": 17.27, "regions": ["ER-bratislava"], "kraj": "Bratislava Region", "text": "Bobbin lace in metal and silk thread and a long band embroidered in gold thread from around Vajnory, Chorvátsky Grob and Viničné.", "items": [{"t": "Viničné/Chorvátsky Grob", "img": "../vysivky1/vajnory_metraz1.webp", "href": "galeria-vysiviek.html#kus-30", "lipa": false}, {"t": "Metal-thread lace", "img": "../vysivky1/kovova_cipka1.webp", "href": "galeria-vysiviek.html#kus-19", "lipa": true}, {"t": "Slovenský Grob lace", "img": "../vysivky1/oranzova_krajka1.webp", "href": "galeria-vysiviek.html#kus-23", "lipa": false}], "zivena": [{"t": "Girl from Švansbach (today Viničné)", "img": "../zivena-mapa/kroj-svansbach-1916.webp", "src": "Živena 1916, no. 1, p. 5", "href": "https://dikda.snk.sk/view/uuid:5deb6520-3501-4a70-bf01-39fcf9cc0be6?page=uuid:14aea80d-fec1-463e-a095-1ee5ac326a1e"}]}, {"id": "trnava", "name": "Trnava and surroundings", "lat": 48.377, "lng": 17.588, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "Embroidery from women's sleeves from around Trnava: satin stitch, cutwork and drawn-thread work (gatry).", "items": [{"t": "White cutwork, around Trnava", "img": "../vysivky1/biela_dierkova1.webp", "href": "galeria-vysiviek.html#kus-0", "lipa": false}, {"t": "Needle lace", "img": "../vysivky1/biele_gatre1.webp", "href": "galeria-vysiviek.html#kus-1", "lipa": false}, {"t": "White collar", "img": "../vysivky1/biely_limec1.webp", "href": "galeria-vysiviek.html#kus-2", "lipa": true}], "zivena": [{"t": "Woman from Trnava", "img": "../zivena-mapa/kroj-trnava-1915.webp", "src": "Živena 1915, no. 10–11, p. 229", "href": "https://dikda.snk.sk/view/uuid:278939e8-0f37-4911-aa71-5593e0e4813f?page=uuid:ed349eda-c232-4ed6-8c50-c88fe09257fb"}]}, {"id": "cifer", "name": "Cífer", "lat": 48.317, "lng": 17.49, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "Men's sleeves from around Cífer embroidered in thick woollen yarn (haras or kamrhól), bobbin lace and cross-stitch.", "items": [{"t": "Sleeve embroidery, around Cífer", "img": "../vysivky1/cifer_haras1.webp", "href": "galeria-vysiviek.html#kus-11", "lipa": false}, {"t": "Sleeve from around Cífer", "img": "../vysivky1/cifer_rukav1.webp", "href": "galeria-vysiviek.html#kus-12", "lipa": false}, {"t": "Boy's folk shirt", "img": "../iny%20odev/Kosela_Cifer_1.webp", "href": "galeria-ludove.html#kus-0", "lipa": false}]}, {"id": "soporna", "name": "Šoporňa", "lat": 48.25, "lng": 17.81, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "Embroidery from women's sleeves from Šoporňa, with geometric motifs. An older woman's or mourning costume.", "items": [{"t": "Šoporňa", "img": "../vysivky1/soporna_1.webp", "href": "galeria-vysiviek.html#kus-26", "lipa": false}]}, {"id": "piestany", "name": "Piešťany", "lat": 48.59, "lng": 17.83, "regions": ["ER-dolne-povazie"], "kraj": "Trnava Region", "text": "A folk costume doll from the estate of the Šenšel family.", "items": [{"t": "Folk costume doll, Piešťany", "img": "../babika2a.webp", "href": "galeria-babik.html#kus-0", "lipa": false}], "zivena": [{"t": "Bride from Piešťany", "img": "../zivena-mapa/kroj-piestany-1916.webp", "src": "Živena 1916, no. 2–3, p. 29", "href": "https://dikda.snk.sk/view/uuid:1ebe11f9-cdd8-44ac-b8f2-0319fac3a516?page=uuid:86261276-12cf-4cf2-bbe1-6af0372cfff8"}, {"t": "Shawl with Piešťany embroidery", "img": "../zivena-mapa/sal-piestanska-vysivka-1914.webp", "src": "Živena 1914, no. 2, p. 63", "href": "https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460"}]}, {"id": "hradiste", "name": "Hradište pod Vrátnom", "lat": 48.63, "lng": 17.49, "regions": ["ER-zahorie"], "kraj": "Trnava Region", "text": "Bonnet embroidery from Hradište pod Vrátnom. Satin stitch, embroidery with bouillon wire.", "items": [{"t": "Hradište", "img": "../vysivky1/hradiste1.webp", "href": "galeria-vysiviek.html#kus-18", "lipa": false}]}, {"id": "bosaca", "name": "Bošáca · Moravské Lieskové", "lat": 48.83, "lng": 17.84, "regions": ["ER-stredne-povazie"], "kraj": "Trenčín Region", "text": "Embroidery from women's shoulder pieces, collars and cuffs from the Bošáca, Moravské Lieskové and Horné Srnie area. Satin stitch, metal and silk thread, including pieces from an older woman's or mourning costume.", "items": [{"t": "Bošáca/Moravské Lieskové", "img": "../vysivky1/bosaca_set1.webp", "href": "galeria-vysiviek.html#kus-6", "lipa": false}, {"t": "Bošáca/Moravské Lieskové", "img": "../vysivky1/bosaca_zlta1.webp", "href": "galeria-vysiviek.html#kus-7", "lipa": false}, {"t": "Long embroidered band, Bošáca / Moravské Lieskové", "img": "../vysivky1/bosaca_metraz1.webp", "href": "galeria-vysiviek.html#kus-5", "lipa": false}, {"t": "Bošáca / Moravské Lieskové / Horné Srnie area", "img": "../vysivky1/horne_srnie1.webp", "href": "galeria-vysiviek.html#kus-17", "lipa": false}, {"t": "Folk costume doll, Moravské Lieskové", "img": "../babika5a.webp", "href": "galeria-babik.html#kus-3", "lipa": false}]}, {"id": "trencin", "name": "Trenčín · Trenčianska Teplá", "lat": 48.91, "lng": 18.08, "regions": ["ER-stredne-povazie"], "kraj": "Trenčín Region", "text": "Embroidery from the shoulder pieces of women's sleeves from Trenčianska Teplá and around Trenčín. Satin stitch and cutwork with peacock motifs, cross-stitch.", "items": [{"t": "Trenčianska Teplá", "img": "../vysivky1/trencianska_tepla1.webp", "href": "galeria-vysiviek.html#kus-28", "lipa": false}, {"t": "Embroidery from around Trenčín", "img": "../vysivky1/trencin_1.webp", "href": "galeria-vysiviek.html#kus-29", "lipa": false}, {"t": "Larger blue-and-red shirt", "img": "../iny%20odev/Vacsia_kosela_modracervena1.webp", "href": "galeria-ludove.html#kus-3", "lipa": true}]}, {"id": "puchov", "name": "Púchov valley", "lat": 49.12, "lng": 18.33, "regions": ["ER-horne-povazie"], "kraj": "Trenčín Region", "text": "Embroidery from women's sleeves from the Púchov valley. Embroidered in wool, satin stitch.", "items": [{"t": "Púchovská dolina", "img": "../vysivky1/puchov_1.webp", "href": "galeria-vysiviek.html#kus-24", "lipa": false}]}, {"id": "cicmany", "name": "Čičmany · Mojtín · Zliechov", "lat": 48.955, "lng": 18.517, "regions": ["ER-stredne-povazie"], "kraj": "Žilina and Trenčín Regions", "text": "Čičmany embroidery on the shoulder pieces of women's sleeves and a collar from an older woman's or widow's costume, and cross-stitch from the Mojtín / Starý Zliechov area.", "items": [{"t": "Čičmany", "img": "../vysivky1/cicmany_set1.webp", "href": "galeria-vysiviek.html#kus-9", "lipa": false}, {"t": "Čičmany", "img": "../vysivky1/cicmany_metraz1.webp", "href": "galeria-vysiviek.html#kus-8", "lipa": false}, {"t": "Cross-stitch embroidery", "img": "../vysivky1/cicmany_stare1.webp", "href": "galeria-vysiviek.html#kus-10", "lipa": false}, {"t": "Folk costume doll, Čičmany", "img": "../babika3a.webp", "href": "galeria-babik.html#kus-1", "lipa": false}], "zivena": [{"t": "Girl from Čičmany", "img": "../zivena-mapa/kroj-cicmany-1916.webp", "src": "Živena 1916, no. 7–8, p. 133", "href": "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:f3e417ab-4155-4bcb-a5e7-76c8a5a6fbfc"}]}, {"id": "orava", "name": "Námestovo · Orava", "lat": 49.405, "lng": 19.48, "regions": ["ER-orava"], "kraj": "Žilina Region", "text": "A folk costume doll from the estate of the Šenšel family.", "items": [{"t": "Folk costume doll, Námestovo, Orava", "img": "../babika1a.webp", "href": "galeria-babik.html#kus-4", "lipa": false}]}, {"id": "podpolanie", "name": "Detva · Podpoľanie", "lat": 48.56, "lng": 19.42, "regions": ["ER-podpolanie"], "kraj": "Banská Bystrica Region", "text": "Work from the Lipa workshop inspired by the ornament of Podpoľanie, including a decorative doily made with the tambour (krivá ihla) technique.", "items": [{"t": "Doily, Detva", "img": "../vysivky1/decka_detva1.webp", "href": "galeria-vysiviek.html#kus-13", "lipa": true}, {"t": "Burgundy fragment", "img": "../vysivky1/bordovy_fragment1.webp", "href": "galeria-vysiviek.html#kus-4", "lipa": true}, {"t": "Folk costume doll, Podpoľanie", "img": "../babika4a.webp", "href": "galeria-babik.html#kus-2", "lipa": false}], "zivena": [{"t": "Embroiderer from Veľká Slatina", "img": "../zivena-mapa/vysivacka-slatina-1920.webp", "src": "Photo Pavel Socháň, Živena 1920, no. 9–10, p. 185", "href": "https://dikda.snk.sk/view/uuid:a4ffcaff-e01c-4bad-b3ca-eed6d50fdc8c?page=uuid:537687d8-1b0b-48e5-b9d0-4da2837827b3"}, {"t": "Squares with Slatina embroidery", "img": "../zivena-mapa/stvorce-slatinska-vysivka-1914.webp", "src": "Živena 1914, no. 2, p. 62", "href": "https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:870f78f1-4925-4e61-be8c-d1b26e86af03"}, {"t": "Shawl with Slatina embroidery", "img": "../zivena-mapa/sal-slatinska-vysivka-1914.webp", "src": "Živena 1914, no. 2, p. 63", "href": "https://dikda.snk.sk/view/uuid:f30b1209-0eeb-420a-9dd3-c62344969273?page=uuid:f6eb75da-9934-4270-b33a-9fdc9284f460"}, {"t": "Slatina curtain", "img": "../zivena-mapa/slatinska-stora-saly-1913.webp", "src": "Živena 1913, no. 11, p. 358", "href": "https://dikda.snk.sk/view/uuid:f81277c3-d9c3-4d38-b436-5fef667e28c6?page=uuid:57b6a056-3f1b-46ba-a2d1-79827916ce6d"}]}, {"id": "kopcany", "name": "Kopčany", "lat": 48.787, "lng": 17.11, "regions": ["ER-zahorie"], "kraj": "Trnava Region", "text": "In 1917 Živena published a photograph of a girl from Kopčany in folk costume. Our family collection has no piece from this village, but the photograph shows how a sleeve, an apron and a headscarf were decorated in Záhorie.", "items": [], "zivena": [{"t": "Girl from Kopčany", "img": "../zivena-mapa/kroj-kopcany-1917.webp", "src": "Živena 1917, no. 10–12, p. 189", "href": "https://dikda.snk.sk/view/uuid:7b950e28-f55d-4422-b475-782a06bd5a82?page=uuid:6a97b569-3c80-4ed2-8390-98a8d68013ff"}]}, {"id": "osada", "name": "Osada in Liptov", "lat": 48.95, "lng": 19.26, "regions": ["ER-liptov"], "kraj": "Žilina Region", "text": "Živena mentions the embroiderers of Osada in its report on Lipa's exhibition in Liptovský Mikuláš in 1916. They took their patterns straight from the nature around them, so they embroidered the little apples they knew well and avoided grapes. The photographer Pavel Socháň captured them at work.", "items": [], "zivena": [{"t": "Busy embroiderers in Osada", "img": "../zivena-mapa/vysivacky-osada-1919.webp", "src": "Photo Pavel Socháň, Živena 1919, no. 3, p. 42", "href": "https://dikda.snk.sk/view/uuid:8bb4383e-6c9a-4d3f-8b10-c834cd6cc5b9?page=uuid:743de41a-50b9-4b66-af82-6365ef2659d5"}]}, {"id": "lest", "name": "Lešť", "lat": 48.37, "lng": 19.33, "regions": ["ER-novohrad"], "kraj": "Banská Bystrica Region", "text": "A girl from Lešť in Novohrad in folk costume, as Živena published her in 1916.", "items": [], "zivena": [{"t": "Girl from Lešť", "img": "../zivena-mapa/kroj-lest-1916.webp", "src": "Živena 1916, no. 4, p. 69", "href": "https://dikda.snk.sk/view/uuid:7c3708d8-3ac2-4f05-80af-21bc226a81f6?page=uuid:82b877b7-3585-4a75-8c38-6be21a14530d"}]}, {"id": "dacov-lom", "name": "Dačov Lom", "lat": 48.305, "lng": 19.23, "regions": ["ER-hont"], "kraj": "Banská Bystrica Region", "text": "At Lipa's exhibition in Liptovský Mikuláš in 1916, the shirt fronts from Dačov Lom caught everyone's eye. Their cross-stitches were so tiny that the writer could not imagine finer ones.", "items": [], "zivena": [{"t": "Woman from Dačov Lom", "img": "../zivena-mapa/kroj-dacov-lom-1916.webp", "src": "Živena 1916, no. 5–6, p. 93", "href": "https://dikda.snk.sk/view/uuid:1a4d06ad-34f3-4227-bfd3-ae55f40d09de?page=uuid:ef62e6b5-7575-4d4e-bd17-f6ab35c574fc"}]}];
+window.MAPA_REGIONS = {"ER-bratislava": {"name": "Bratislava and surroundings", "text": "The area around Bratislava belonged to Pressburg County, where Lipa had the most embroiderers. In the business year 1913/14 it paid them 16,687 crowns across the county, almost three quarters of all its payments for embroidery. Živena especially praises the delicate tulle work and the grape patterns that local women took from the vineyards around them.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"], ["Živena 1916, no. 7–8", "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:33f785de-957d-470d-b3a1-effa68d96e56"]], "lipa": true}, "ER-dolne-povazie": {"name": "Lower Váh region", "text": "Trnava belonged to Pressburg County and Piešťany to Nitra County, the two areas where Lipa had the most work. At the 1916 exhibition in Liptovský Mikuláš, Trnava work on tulle with little spider-web fillings drew the greatest admiration, and the ladies took a liking to Piešťany bonnets. In January 1913, Anna Šenšelová's journey to find embroiderers also led through Trnava, and it ended with an interrogation in Skalica.", "src": [["Živena 1913, no. 2", "https://dikda.snk.sk/view/uuid:56d42ae2-7c59-4ca0-9b87-6926fa3b1df6?page=uuid:85462a82-f0a6-49ed-a4c3-745322b0b4a5"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"], ["Živena 1916, no. 7–8", "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:33f785de-957d-470d-b3a1-effa68d96e56"]], "lipa": true}, "ER-zahorie": {"name": "Záhorie", "text": "Skalica had its own cooperative for folk crafts, with which Lipa exhibited jointly in Bohemia in 1913. Lipa itself also offered fine lace jabots, which Živena calls častkovské. In January 1913, when two Lipa workers took the train from Trnava to renew contacts in a village Živena identifies only by the letter S., a gendarme took them to Skalica for questioning.", "src": [["Živena 1913, no. 1", "https://dikda.snk.sk/view/uuid:ca46f183-5cfc-4fb9-92ee-f21215fa66a2?page=uuid:c074e2b8-ff46-420b-892c-ff53c73c23e5"], ["Živena 1913, no. 11", "https://dikda.snk.sk/view/uuid:f81277c3-d9c3-4d38-b436-5fef667e28c6?page=uuid:49bdebd1-31fb-443f-b444-20df2bfd66af"], ["Živena 1913, no. 2", "https://dikda.snk.sk/view/uuid:56d42ae2-7c59-4ca0-9b87-6926fa3b1df6?page=uuid:85462a82-f0a6-49ed-a4c3-745322b0b4a5"]], "lipa": true}, "ER-dolna-nitra": {"name": "Lower Nitra", "text": "After Pressburg County, Nitra County was Lipa's second most important area. In the business year 1913/14 it paid embroiderers here 3,117 crowns, and in 1913 it sent two workers here to renew contacts and find new women to embroider. Živena writes about the county as a whole and does not distinguish between Lower and Upper Nitra.", "src": [["Živena 1913, no. 2", "https://dikda.snk.sk/view/uuid:56d42ae2-7c59-4ca0-9b87-6926fa3b1df6?page=uuid:85462a82-f0a6-49ed-a4c3-745322b0b4a5"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": true}, "ER-horna-nitra": {"name": "Upper Nitra", "text": "Upper Nitra belonged to Nitra County, which was Lipa's second most important area after Pressburg County. In the business year 1913/14 Lipa paid embroiderers here 3,117 crowns. However, Živena does not name any particular villages of Upper Nitra in connection with Lipa.", "src": [["Živena 1913, no. 2", "https://dikda.snk.sk/view/uuid:56d42ae2-7c59-4ca0-9b87-6926fa3b1df6?page=uuid:85462a82-f0a6-49ed-a4c3-745322b0b4a5"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": true}, "ER-stredne-povazie": {"name": "Middle Váh region", "text": "Lipa already had Trenčín embroideries in its shop in March 1911, and a year later a report says that the society's secretary also travelled through Trenčín County during the winter. In 1920 the Trenčín branch of Živena set up its own embroidery trade with Lipa's help.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"], ["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1920, no. 6", "https://dikda.snk.sk/view/uuid:0b92473b-1591-412c-8385-a4b82d993bd7?page=uuid:68d9477c-082a-4f1d-ab1c-47dce4b744ef"]], "lipa": true}, "ER-horne-povazie": {"name": "Upper Váh region", "text": "Until the summer of 1916 Lipa had an exhibition in Žilina, where, according to Živena, its products sold best of all. The Upper Váh region belonged to Trenčín County, which Lipa's secretary had already travelled through in the business year 1911/12. Živena does not name particular embroiderers from this region.", "src": [["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1916, no. 5–6", "https://dikda.snk.sk/view/uuid:1a4d06ad-34f3-4227-bfd3-ae55f40d09de?page=uuid:761c173d-efa2-46bb-a97a-029b367487c3"]], "lipa": true}, "ER-orava": {"name": "Orava", "text": "In 1916 Lipa wrote that it distributed products from Pressburg County to Šariš and from Orava to Novohrad. However, the issues I have read do not mention Orava villages or embroiderers in more detail.", "src": [["Živena 1916, no. 2–3", "https://dikda.snk.sk/view/uuid:1ebe11f9-cdd8-44ac-b8f2-0319fac3a516?page=uuid:bac13562-285e-435c-86e7-d2873a620b83"]], "lipa": true}, "ER-liptov": {"name": "Liptov", "text": "In June 1916 a large exhibition of embroidery from Lipa's shop was held in Liptovský Mikuláš in aid of the Red Cross. It was organised by the ladies of Mikuláš, and a large part of the items on display was sold on the very first day. Živena also mentions the embroiderers of Osada, who took their patterns straight from nature.", "src": [["Živena 1916, no. 7–8", "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:590d555d-2bc0-4a6b-a6ea-f66488bea4d1"], ["Živena 1916, no. 7–8", "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:33f785de-957d-470d-b3a1-effa68d96e56"]], "lipa": true}, "ER-turiec": {"name": "Turiec", "text": "Martin was Lipa's home. It was founded here in August 1910, and from 1 March 1911 it had its own shop in the house of Gustáv Šimko. From here Anna Šenšelová set out to visit embroiderers, and here their work came back. However, Živena does not specifically mention Turiec embroiderers in connection with Lipa.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"]], "lipa": true}, "ER-podpolanie": {"name": "Podpoľanie", "text": "Slatina, Detva and Očová patterns were among the things Lipa was proud of from the very beginning. Podpoľanie belonged to Zvolen County, where, together with Hont County, Lipa paid embroiderers 2,604 crowns in the business year 1913/14. Živena published Slatina shawls, squares and a curtain, which it called a first-class ornament.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"], ["Živena 1913, no. 11", "https://dikda.snk.sk/view/uuid:f81277c3-d9c3-4d38-b436-5fef667e28c6?page=uuid:57b6a056-3f1b-46ba-a2d1-79827916ce6d"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": true}, "ER-tekov": {"name": "Tekov", "text": "When Živena described Lipa's new shop in Martin in March 1911, it listed Tekov embroideries among those on offer. The issues I have read say nothing more about them.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"]], "lipa": true}, "ER-hont": {"name": "Hont", "text": "Hont embroideries were already represented in Lipa's shop in 1911, and the society's secretary also travelled here in person. In the business year 1913/14 Lipa paid embroiderers in Hont and Zvolen counties a total of 2,604 crowns. In 1916 the cross-stitch shirt fronts from Dačov Lom attracted attention.", "src": [["Živena 1911, no. 3", "https://dikda.snk.sk/view/uuid:0cecdf9b-c66a-4afc-90f4-dd3776ef70e7"], ["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"], ["Živena 1916, no. 7–8", "https://dikda.snk.sk/view/uuid:504efbf5-20e7-4036-816d-4d1aedfbd466?page=uuid:33f785de-957d-470d-b3a1-effa68d96e56"]], "lipa": true}, "ER-novohrad": {"name": "Novohrad", "text": "Lipa's secretary travelled through Novohrad County during the winter of the business year 1911/12. In 1916 Lipa also listed Novohrad among the regions whose products it distributed. Živena does not name particular embroiderers.", "src": [["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1916, no. 2–3", "https://dikda.snk.sk/view/uuid:1ebe11f9-cdd8-44ac-b8f2-0319fac3a516?page=uuid:bac13562-285e-435c-86e7-d2873a620b83"]], "lipa": true}, "ER-saris": {"name": "Šariš", "text": "A report from August 1912 says that Lipa's secretary also visited Šariš on her travels. In 1916 Lipa mentions it among the regions whose products it distributed. It is the easternmost region mentioned in connection with Lipa in the issues I have read.", "src": [["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1916, no. 2–3", "https://dikda.snk.sk/view/uuid:1ebe11f9-cdd8-44ac-b8f2-0319fac3a516?page=uuid:bac13562-285e-435c-86e7-d2873a620b83"]], "lipa": true}, "ER-abov": {"name": "Abov", "text": "Lipa won a silver medal at the exhibition in Košice in the autumn of 1911. In the issues of Živena I have read, I have not found any mention of Lipa having embroiderers directly in Abov. That does not mean it was not active here.", "src": [["Živena 1911, no. 10–11", "https://dikda.snk.sk/view/uuid:55eac957-97f8-4d1a-aa4f-09a26c14aedd"], ["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"]], "lipa": false, "ask": true}, "ER-kysuce": {"name": "Kysuce", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-zamagurie": {"name": "Zamagurie", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-tatry": {"name": "Tatras", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-horny-zemplin": {"name": "Upper Zemplín", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-kopanice": {"name": "Kopanice", "text": "Myjava and its surroundings mostly belonged to Nitra County, where Lipa had the most work after Pressburg County. However, the issues of Živena from 1910 to 1920 I have read do not name Kopanice villages or embroiderers in connection with Lipa. That does not mean Lipa was not active here.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-spis": {"name": "Spiš", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-horehronie": {"name": "Upper Hron region", "text": "Brezno and its surroundings belonged to Zvolen County, where Lipa's secretary travelled to find embroiderers. However, the issues of Živena from 1910 to 1920 I have read do not name the Upper Hron region itself in connection with Lipa. That does not mean Lipa was not active here.", "src": [["Živena 1912, no. 8", "https://dikda.snk.sk/view/uuid:f0cf34dd-7141-4d4b-9d19-92258fb551fb?page=uuid:4910d3ee-f407-44ce-8e5b-e7d4adca5aac"], ["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-gemer": {"name": "Gemer and Malohont", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-dolny-zemplin": {"name": "Lower Zemplín", "text": "In the volumes of Živena from 1910 to 1920 I have not yet found a mention that links Lipa directly to this region. That does not mean Lipa was not active here. A report from 1914 also lists payments to embroiderers in other counties, but does not name them.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}, "ER-podunajsko": {"name": "Danube lowland", "text": "Part of the Danube lowland belonged to Pressburg County, where Lipa had the most embroiderers. However, in the issues from 1910 to 1920 I have read, Živena does not connect Lipa's work with particular villages of this region. That does not mean Lipa was not active here.", "src": [["Živena 1914, no. 7", "https://dikda.snk.sk/view/uuid:b24dd671-49a0-459c-bc5f-3ca61eb1ca79?page=uuid:f906b3ce-9e04-4c84-a043-9a238dd7e852"]], "lipa": false, "ask": true}};
+window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a place", "v_text": "Click a stitch on the map or a place name below. Click a region to see the embroideries and photographs that belong to it, and to read what Živena wrote about it in connection with Lipa.", "v_back": "All places", "v_prev": "Previous", "v_next": "Next", "v_lipa": "Lipa workshop", "v_open": "Open in the gallery", "pieces": ["piece", "pieces", "pieces"], "lang": "en", "v_rodina": "From the family collection", "v_zivena": "In Živena of the time", "v_sken": "Open the scan in the DIKDA digital library", "v_fotky": ["photograph", "photographs", "photographs"], "v_regiony": "Regions and Lipa", "v_region_lbl": "Lipa in the region", "v_pramen": "Source", "v_miesta": "Places on the map", "v_ask": "Do you know of Lipa embroideries from this region? I would love to hear from you.", "v_ask_link": "Write to me"};
 </script>
 <script>
 (function () {
@@ -811,6 +841,7 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
   /* ─── MAPA SPOMIENOK ─────────────────────────── */
   var PLACES = window.MAPA_PLACES || [];
   var L = window.MAPA_I18N || {};
+  var REGIONS = window.MAPA_REGIONS || {};
   var svg = document.getElementById('slovakiaMap');
   var pinsG = document.getElementById('pins');
   var vitrina = document.getElementById('vitrina');
@@ -834,24 +865,32 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
   var byId = {};
   PLACES.forEach(function (p) { byId[p.id] = p; });
 
-  // regióny so stehmi
-  var regionsWith = {};
-  PLACES.forEach(function (p) { (p.regions || []).forEach(function (r) { regionsWith[r] = true; }); });
-  Object.keys(regionsWith).forEach(function (id) {
+  // regióny: tie, kde Živena spomína Lipu, sú tmavšie; kliknutie otvorí opis
+  Object.keys(REGIONS).forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.classList.add('has-places');
+    if (!el) return;
+    if (REGIONS[id].lipa) el.classList.add('has-lipa');
+    el.addEventListener('click', function () { selectRegion(id, { fromMap: true }); });
   });
+  function photos(p) { return p.zivena || []; }
+  function pocet(n, f) { return n + ' ' + (n === 1 ? f[0] : (n >= 2 && n <= 4 ? f[1] : f[2])); }
+  function obsah(p) {
+    var a = [];
+    if (p.items.length) a.push(plural(p.items.length));
+    if (photos(p).length) a.push(pocet(photos(p).length, L.v_fotky));
+    return a.join(', ');
+  }
 
   // stehy (piny)
   var pinEls = {};
   PLACES.forEach(function (p, i) {
     var pos = proj(p.lat, p.lng);
     var g = document.createElementNS(NS, 'g');
-    g.setAttribute('class', 'pin');
+    g.setAttribute('class', 'pin' + (p.items.length ? '' : ' pin--zivena'));
     g.setAttribute('transform', 'translate(' + pos.x.toFixed(1) + ' ' + pos.y.toFixed(1) + ')');
     g.setAttribute('tabindex', '0');
     g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', p.name + ', ' + plural(p.items.length));
+    g.setAttribute('aria-label', p.name + ', ' + obsah(p));
     g.setAttribute('data-id', p.id);
 
     var hit = document.createElementNS(NS, 'circle');
@@ -884,7 +923,7 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id, { fromMap: true, focusPanel: true }); }
     });
     g.addEventListener('mouseenter', function () { raise(g); lightRegions(p, true); });
-    g.addEventListener('mouseleave', function () { lightRegions(current ? byId[current] : null, false); });
+    g.addEventListener('mouseleave', function () { lightRegions(current ? byId[current] : (currentRegion ? { regions: [currentRegion] } : null)); });
     g.addEventListener('focus', function () { raise(g); });
   });
 
@@ -909,12 +948,17 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
   }
 
   /* ── vitrína ── */
-  var current = null;
+  var current = null, currentRegion = null;
 
   function renderIntro() {
     var chips = PLACES.map(function (p) {
       return '<li><button type="button" class="miesto-chip" data-id="' + esc(p.id) + '">' + esc(p.name) +
-             ' <span class="chip-n" aria-hidden="true">' + p.items.length + '</span></button></li>';
+             ' <span class="chip-n" aria-hidden="true">' + (p.items.length + photos(p).length) + '</span></button></li>';
+    }).join('');
+    var regionChips = Object.keys(REGIONS).sort(function (a, b) {
+      return REGIONS[a].name.localeCompare(REGIONS[b].name, 'en');
+    }).map(function (id) {
+      return '<li><button type="button" class="miesto-chip" data-region="' + esc(id) + '">' + esc(REGIONS[id].name) + '</button></li>';
     }).join('');
     vitrina.innerHTML =
       '<div class="vitrina-enter">' +
@@ -922,47 +966,103 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
         '<h3 class="vitrina-title">' + esc(L.v_title) + '</h3>' +
         '<p class="vitrina-text">' + esc(L.v_text) + '</p>' +
         '<ul class="miesta-list">' + chips + '</ul>' +
+        '<details class="regiony-detail"><summary>' + esc(L.v_regiony) + '</summary><ul class="miesta-list">' + regionChips + '</ul></details>' +
       '</div>';
-    vitrina.querySelectorAll('.miesto-chip').forEach(function (b) {
-      b.addEventListener('click', function () { select(b.getAttribute('data-id'), { focusPanel: true }); });
-    });
+    bindPanel();
   }
 
-  function renderPlace(p) {
-    var idx = PLACES.indexOf(p);
-    var prev = PLACES[(idx - 1 + PLACES.length) % PLACES.length];
-    var next = PLACES[(idx + 1) % PLACES.length];
-    var items = p.items.map(function (it) {
+  // tlačidlá v paneli: miesta aj regióny
+  function bindPanel() {
+    vitrina.querySelectorAll('button[data-id]').forEach(function (b) {
+      b.addEventListener('click', function () { select(b.getAttribute('data-id'), { focusPanel: true }); });
+    });
+    vitrina.querySelectorAll('button[data-region]').forEach(function (b) {
+      b.addEventListener('click', function () { selectRegion(b.getAttribute('data-region'), { focusPanel: true }); });
+    });
+    var back = vitrina.querySelector('.vitrina-back');
+    if (back) back.addEventListener('click', function () { select(null, { focusPanel: true }); });
+  }
+
+  function kusyGrid(list) {
+    return '<ul class="kusy-grid">' + list.map(function (it) {
       return '<li class="kus"><a href="' + esc(it.href) + '" title="' + esc(L.v_open) + '">' +
         '<span class="kus-foto"><img src="' + esc(it.img) + '" alt="' + esc(it.t) + '" loading="lazy" decoding="async">' +
         (it.lipa ? '<span class="legenda-lipa" title="' + esc(L.v_lipa) + '" aria-hidden="true">L</span>' : '') + '</span>' +
         '<span class="kus-nazov">' + esc(it.t) + '</span>' +
         (it.lipa ? '<span class="kus-meta">' + esc(L.v_lipa) + '</span>' : '') +
       '</a></li>';
-    }).join('');
+    }).join('') + '</ul>';
+  }
+
+  function zivenaGrid(list) {
+    return '<ul class="kusy-grid kusy-grid--zivena">' + list.map(function (it) {
+      return '<li class="kus"><a href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" title="' + esc(L.v_sken) + '">' +
+        '<span class="kus-foto"><img src="' + esc(it.img) + '" alt="' + esc(it.t) + '" loading="lazy" decoding="async"></span>' +
+        '<span class="kus-nazov">' + esc(it.t) + '</span>' +
+        '<span class="kus-meta">' + esc(it.src) + '</span></a></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderRegion(id) {
+    var g = REGIONS[id];
+    var miesta = PLACES.filter(function (p) { return (p.regions || []).indexOf(id) !== -1; });
+    vitrina.innerHTML =
+      '<div class="vitrina-enter">' +
+        '<button type="button" class="vitrina-back">← ' + esc(L.v_back) + '</button>' +
+        '<p class="section-label">' + esc(L.v_region_lbl) + '</p>' +
+        '<h3 class="vitrina-title" tabindex="-1">' + esc(g.name) + '</h3>' +
+        '<p class="vitrina-text">' + esc(g.text) + '</p>' +
+        // fotografie všetkých miest regiónu hneď v paneli, bez ďalšieho klikania
+        miesta.map(function (p) {
+          return '<h4 class="vitrina-sekcia">' + esc(p.name) + '</h4>' +
+            (p.items.length ? kusyGrid(p.items) : '') +
+            (photos(p).length ? zivenaGrid(photos(p)) : '');
+        }).join('') +
+        '<p class="region-pramen' + (miesta.length ? ' region-pramen--pod' : '') + '">' + esc(L.v_pramen) + ': ' + g.src.map(function (s) {
+          return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a>';
+        }).join('; ') + '</p>' +
+        (g.ask ? '<p class="region-pramen">' + esc(L.v_ask) + ' <a href="spojme-sa.html">' + esc(L.v_ask_link) + '</a></p>' : '') +
+      '</div>';
+    bindPanel();
+  }
+
+  function selectRegion(id, opts) {
+    if (!REGIONS[id]) return;
+    current = null; currentRegion = id;
+    Object.keys(pinEls).forEach(function (k) { pinEls[k].classList.remove('is-active'); pinEls[k].setAttribute('aria-pressed', 'false'); });
+    renderRegion(id);
+    lightRegions({ regions: [id] });
+    after('#region-' + id.replace('ER-', ''), opts, '.vitrina-title');
+  }
+
+  function renderPlace(p) {
+    var idx = PLACES.indexOf(p);
+    var prev = PLACES[(idx - 1 + PLACES.length) % PLACES.length];
+    var next = PLACES[(idx + 1) % PLACES.length];
     vitrina.innerHTML =
       '<div class="vitrina-enter">' +
         '<button type="button" class="vitrina-back">← ' + esc(L.v_back) + '</button>' +
         '<p class="section-label">' + esc(p.kraj) + '</p>' +
         '<h3 class="vitrina-title" tabindex="-1">' + esc(p.name) + '</h3>' +
         '<p class="vitrina-text">' + esc(p.text) + '</p>' +
-        '<p class="vitrina-count">' + esc(plural(p.items.length)) + '</p>' +
-        '<ul class="kusy-grid">' + items + '</ul>' +
+        (p.items.length ? '<h4 class="vitrina-sekcia">' + esc(L.v_rodina) + '</h4>' +
+          '<p class="vitrina-count">' + esc(plural(p.items.length)) + '</p>' + kusyGrid(p.items) : '') +
+        (photos(p).length ? '<h4 class="vitrina-sekcia">' + esc(L.v_zivena) + '</h4>' + zivenaGrid(photos(p)) : '') +
+        (p.regions || []).slice(0, 1).map(function (id) {
+          return REGIONS[id] ? '<button type="button" class="region-odkaz" data-region="' + esc(id) + '">' + esc(L.v_region_lbl) + ': ' + esc(REGIONS[id].name) + '</button>' : '';
+        }).join('') +
         '<div class="vitrina-nav">' +
           '<button type="button" data-id="' + esc(prev.id) + '"><small>← ' + esc(L.v_prev) + '</small>' + esc(prev.name) + '</button>' +
           '<button type="button" data-id="' + esc(next.id) + '"><small>' + esc(L.v_next) + ' →</small>' + esc(next.name) + '</button>' +
         '</div>' +
       '</div>';
-    vitrina.querySelector('.vitrina-back').addEventListener('click', function () { select(null, { focusPanel: true }); });
-    vitrina.querySelectorAll('.vitrina-nav button').forEach(function (b) {
-      b.addEventListener('click', function () { select(b.getAttribute('data-id'), { focusPanel: true }); });
-    });
+    bindPanel();
   }
 
   function select(id, opts) {
     opts = opts || {};
     var p = id ? byId[id] : null;
-    current = p ? p.id : null;
+    current = p ? p.id : null; currentRegion = null;
     Object.keys(pinEls).forEach(function (k) {
       var on = k === current;
       pinEls[k].classList.toggle('is-active', on);
@@ -970,15 +1070,17 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
     });
     if (p) { raise(pinEls[p.id]); renderPlace(p); } else { renderIntro(); }
     lightRegions(p);
-    vitrina.scrollTop = 0;
+    after(p ? '#miesto-' + p.id : '#mapa', opts, p ? '.vitrina-title' : '.miesto-chip');
+  }
 
-    try {
-      var url = location.pathname + location.search + (p ? '#miesto-' + p.id : '#mapa');
-      history.replaceState(null, '', url);
-    } catch (e) {}
+  // spoločné dokončenie výberu: adresa, fokus, posun na mobile
+  function after(hash, opts, focusSel) {
+    opts = opts || {};
+    vitrina.scrollTop = 0;
+    try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (e) {}
 
     if (opts.focusPanel) {
-      var target = vitrina.querySelector(p ? '.vitrina-title' : '.miesto-chip');
+      var target = vitrina.querySelector(focusSel);
       if (target) target.focus({ preventScroll: true });
     }
     // na mobile, kde je vitrína pod mapou, ju posunúť do zorného poľa
@@ -994,7 +1096,11 @@ window.MAPA_I18N = {"v_label": "Places in the collection", "v_title": "Choose a 
 
   // hlboký odkaz: #miesto-cicmany
   var m = /^#miesto-([a-z0-9-]+)$/.exec(location.hash);
-  if (m && byId[m[1]]) {
+  var mr = /^#region-([a-z0-9-]+)$/.exec(location.hash);
+  if (mr && REGIONS['ER-' + mr[1]]) {
+    selectRegion('ER-' + mr[1]);
+    setTimeout(function () { document.getElementById('mapa').scrollIntoView(); }, 50);
+  } else if (m && byId[m[1]]) {
     select(m[1]);
     setTimeout(function () { document.getElementById('mapa').scrollIntoView(); }, 50);
   } else {
