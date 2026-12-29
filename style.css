@@ -12,11 +12,14 @@
 :root {
   --nav-height: 64px;
   --cream: #F9F7F2; --ink: #1A1A1A; --red: #C41E3A;
-  --gold: #D4AF37; --gold-dark: #A07C10; --section-alt: #F2EDE4;
+  --gold: #D4AF37; --gold-dark: #7D6008; --section-alt: #F2EDE4;
 }
 
 /* ── Base ── */
-html { scroll-behavior: smooth; }
+/* 112.5 % = 18 px: Cormorant má nízke malé písmená, preto väčší základ.
+   font-synthesis-weight vypína umelé stučnenie písma Pinyon Script. */
+html { scroll-behavior: smooth; font-size: 112.5%; font-synthesis-weight: none; }
+@media (max-width: 360px) { html { font-size: 100%; } }
 
 body {
   background: var(--cream); color: var(--ink);
@@ -26,6 +29,10 @@ body {
   opacity: 1; transition: opacity 0.35s ease;
 }
 body.page-leaving { opacity: 0; }
+
+/* Vyvážené zalomenie: nadpisom a odsekom nezostane na konci jedno osamotené slovo */
+h1, h2, h3, h4, .section-label, [class*="-sub"] { text-wrap: balance; }
+p, figcaption, blockquote { text-wrap: pretty; }
 
 /* ── Skip link ── */
 .skip-link {
@@ -45,7 +52,7 @@ body.page-leaving { opacity: 0; }
 
 /* ── Section label ── */
 .section-label {
-  font-family: 'Cinzel', serif; font-size: 0.7rem;
+  font-family: 'Cinzel', serif; font-size: 0.72rem;
   letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--gold-dark); margin-bottom: 1.2rem;
 }
@@ -146,8 +153,8 @@ nav ul li > a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 .dropdown a:focus-visible { outline: 2px solid #D4AF37; outline-offset: -2px; }
 .dropdown .dropdown-label {
   display: block; padding: 0.5rem 1.2rem 0.3rem;
-  font-size: 0.68rem; letter-spacing: 0.16em;
-  text-transform: uppercase; color: #A07C10;
+  font-size: 0.72rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold-dark);
   border-bottom: 1px solid rgba(212,175,55,0.3);
   font-family: 'Cinzel', serif; margin-bottom: 0.2rem;
 }
@@ -170,7 +177,7 @@ nav ul li > a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 /* ── Language switcher ── */
 .lang-switch {
   display: flex; align-items: center; gap: 0.35rem;
-  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  font-family: 'Cinzel', serif; font-size: 0.72rem;
   letter-spacing: 0.18em; text-transform: uppercase;
   flex-shrink: 0; margin-left: 1.4rem;
 }
@@ -201,10 +208,11 @@ nav ul li > a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 
 /* Nav — medium screens: prevent item overflow */
 @media (min-width: 769px) and (max-width: 960px) {
-  nav { padding: 0 1.4rem; }
-  nav ul { gap: 1rem; }
-  nav ul li > a { font-size: 0.78rem; letter-spacing: 0.08em; }
-  nav .logo img { height: 36px; }
+  nav { padding: 0 1.2rem; }
+  nav ul { gap: 0.8rem; }
+  nav ul li > a { font-size: 0.74rem; letter-spacing: 0.05em; }
+  nav .logo img { height: 30px; }
+  .lang-switch { margin-left: 0.8rem; }
 }
 @media (max-width: 768px) {
   nav { padding: 0 1.2rem; }
@@ -243,7 +251,7 @@ nav ul li > a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
     padding: 0.7rem 1rem 0.7rem 1.5rem;
     font-size: 0.97rem; white-space: normal; line-height: 1.4;
   }
-  .dropdown .dropdown-label { padding: 0.55rem 1rem 0.4rem 1.5rem; font-size: 0.65rem; }
+  .dropdown .dropdown-label { padding: 0.55rem 1rem 0.4rem 1.5rem; font-size: 0.72rem; }
   nav ul li .dropdown.open { display: block; pointer-events: auto; }
 }
 
@@ -318,7 +326,7 @@ nav ul li > a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 .welcome-close:hover { color: var(--red); }
 .welcome-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .welcome-eyebrow {
-  font-family: 'Cinzel', serif; font-size: 0.68rem;
+  font-family: 'Cinzel', serif; font-size: 0.72rem;
   letter-spacing: 0.32em; text-transform: uppercase;
   color: var(--gold); margin-bottom: 0.7rem;
 }
@@ -369,14 +377,17 @@ footer {
   background: #111; color: #F9F7F2;
   text-align: center; padding: 4rem 2rem 2.5rem;
 }
+/* Text v tmavej pätičke zostane svetlý na každej stránke aj na mobile */
+footer p, footer li { color: inherit; }
+footer .footer-col-title { color: var(--gold); }
 .footer-top {
   display: grid; grid-template-columns: 1fr 1fr 1fr;
   gap: 3rem; max-width: 860px; margin: 0 auto 3rem; text-align: left;
 }
 .footer-col-center { text-align: center; }
-.footer-name { font-family: 'Pinyon Script', cursive; font-size: 2.5rem; color: #D4AF37; margin-bottom: 0.5rem; }
+.footer-name { font-family: 'Pinyon Script', cursive; font-size: 2.1rem; white-space: nowrap; color: #D4AF37; margin-bottom: 0.5rem; }
 .footer-tagline { font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.7; font-style: italic; margin-top: 0.5rem; }
-.footer-col-title { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 1rem; opacity: 0.9; }
+.footer-col-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; padding: 0; }
 .footer-links a { text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: #F9F7F2; opacity: 0.85; letter-spacing: 0.06em; transition: opacity 0.3s, color 0.3s; }
 .footer-links a:hover { opacity: 1; color: #D4AF37; }
@@ -391,7 +402,7 @@ footer {
 /* ── GDPR Modal ── */
 .footer-gdpr-link {
   background: none; border: none; padding: 0;
-  font-family: 'Cinzel', serif; font-size: 0.7rem;
+  font-family: 'Cinzel', serif; font-size: 0.72rem;
   letter-spacing: 0.16em; text-transform: uppercase;
   color: rgba(249,247,242,0.55); cursor: pointer;
   text-decoration: underline; text-underline-offset: 3px;
@@ -524,7 +535,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 .footer-social {
   margin: 0.9rem 0 0;
   font-family: 'Cinzel', serif;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   display: flex;
@@ -540,7 +551,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 .footer-social a:hover { color: var(--gold); }
 .footer-social-sep {
   color: rgba(212,175,55,0.35);
-  font-size: 0.55rem;
+  font-size: 0.72rem;
 }
 
 /* ── Hero primary CTA — solid fill ── */
@@ -635,7 +646,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
   border-color: rgba(196,30,58,0.35);
 }
 .blog-preview-tag {
-  font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.2em;
+  font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.2em;
   text-transform: uppercase; color: var(--red); display: block; margin-bottom: 0.6rem;
 }
 .blog-preview-title {
@@ -649,7 +660,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 }
 .blog-preview-read {
   display: inline-flex; align-items: center; gap: 0.3rem;
-  font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.16em;
+  font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--gold-dark); margin-top: 1.2rem;
   transition: color 0.3s ease;
 }
@@ -737,7 +748,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 
 .newsletter-label {
   font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--red);
@@ -796,7 +807,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
   transition: border-color 0.3s ease, background 0.3s ease;
   min-width: 0;
 }
-.newsletter-input::placeholder { color: rgba(26,26,26,0.38); }
+.newsletter-input::placeholder { color: rgba(26,26,26,0.72); }
 .newsletter-input:focus {
   border-color: rgba(196,30,58,0.45);
   background: #fff;
@@ -808,7 +819,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
   color: #fff;
   border: 1px solid var(--red);
   font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
@@ -822,7 +833,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 .newsletter-note {
   font-family: 'Cormorant Garamond', serif;
   font-size: 0.82rem;
-  color: rgba(26,26,26,0.38);
+  color: rgba(26,26,26,0.72);
   margin-top: 0.9rem;
   font-style: italic;
   letter-spacing: 0.03em;
@@ -893,7 +904,7 @@ body.ornaments-always .side-ornament { opacity: 0.13; }
 }
 .cookie-btn {
   font-family: 'Cinzel', serif;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   padding: 0.55rem 1.2rem;
