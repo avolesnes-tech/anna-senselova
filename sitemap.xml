@@ -112,6 +112,16 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- SK – Blog: Deň v Martine -->
+  <url>
+    <loc>https://www.mapaspomienok.sk/blog-den-v-martine.html</loc>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://www.mapaspomienok.sk/blog-den-v-martine.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mapaspomienok.sk/en/blog-den-v-martine.html"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- SK – Blog: Pátranie -->
   <url>
     <loc>https://www.mapaspomienok.sk/blog-patranie.html</loc>
@@ -250,6 +260,16 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+
+  <!-- EN – Blog: A day in Martin -->
+  <url>
+    <loc>https://www.mapaspomienok.sk/en/blog-den-v-martine.html</loc>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://www.mapaspomienok.sk/blog-den-v-martine.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mapaspomienok.sk/en/blog-den-v-martine.html"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <!-- EN – Blog: Research -->

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A day in Martin: samplers, letters and my ancestors' graves · Blog · Map of Memories</title>
+<meta name="description" content="The museum depository in Martin, Lipa's embroidery samplers, Elena Maróthy-Šoltésová's signature and my ancestors' graves at the National Cemetery.">
+<meta property="og:title" content="A day in Martin: samplers, letters and my ancestors' graves">
+<meta property="og:description" content="The museum depository in Martin, Lipa's embroidery samplers, Elena Maróthy-Šoltésová's signature and my ancestors' graves at the National Cemetery.">
+<meta property="og:image" content="https://www.mapaspomienok.sk/martin/hrob-soltesova.webp">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<link rel="preload" href="../assets/motiv-ludovy.svg" as="image" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+
+:root {
+  --max-prose: 680px;
+  --transition-base: 0.3s ease;
+}
+
+body { font-size: clamp(17px, 2.4vw, 19px); line-height: 1.8; overflow-x: hidden; }
+
+/* READING PROGRESS */
+.reading-progress {
+  position: fixed; top: var(--nav-height); left: 0; width: 0%; height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  z-index: 9997; transition: width 0.1s linear; pointer-events: none;
+}
+
+/* HERO */
+.article-hero {
+  padding: calc(var(--nav-height) + 5rem) 2rem 4rem;
+  background: var(--section-alt);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.article-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(196,30,58,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(212,175,55,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.article-hero-inner {
+  position: relative; z-index: 1;
+  max-width: var(--max-prose);
+  margin: 0 auto;
+}
+.blog-back {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  transition: color var(--transition-base);
+}
+.blog-back:hover { color: var(--red); opacity: 1; }
+.article-category {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.article-hero h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  color: var(--red);
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+.article-meta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6B5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.article-meta-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(107,80,0,0.25);
+  display: inline-block;
+}
+
+/* ARTICLE BODY */
+.article-body {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 4rem 2rem 5rem;
+}
+
+.article-body p {
+  color: #2e2e2e;
+  margin-bottom: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+@keyframes dropcapIn {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.article-body p:first-child::first-letter {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 4.2rem;
+  color: var(--red);
+  float: left;
+  line-height: 0.75;
+  margin: 0.1em 0.08em 0 0;
+  animation: dropcapIn 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-body p:first-child::first-letter { animation: none; }
+}
+
+.article-body em {
+  font-style: italic;
+  color: rgba(107,80,0,0.85);
+}
+
+.article-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  opacity: 0.35;
+}
+.article-divider::before,
+.article-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.article-divider::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.article-pull-quote {
+  border-left: 3px solid var(--red);
+  padding: 1rem 1.5rem;
+  margin: 2.5rem 0;
+  background: rgba(196,30,58,0.04);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  color: #252525;
+  line-height: 1.75;
+}
+
+/* ARTICLE FIGURE — shutter reveal */
+.article-figure {
+  margin: 2.8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shutter overlay — sweeps left→right then right→off */
+.article-figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, var(--red) 0%, #c4955a 55%, #d4af37 100%);
+  transform: translateX(-102%);
+  z-index: 3;
+  pointer-events: none;
+}
+.article-figure.shutter-in::after {
+  transform: translateX(0);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.article-figure.shutter-out::after {
+  transform: translateX(102%);
+  transition: transform 0.52s cubic-bezier(0.77, 0, 0.175, 1) 0.08s;
+}
+
+/* Image: starts slightly zoomed, settles on reveal */
+.article-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  border-top: 3px solid var(--red);
+  transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.article-figure.shutter-out img {
+  transform: scale(1.0);
+}
+
+/* Hover: very slow, gentle Ken Burns — almost breathing */
+@media (hover: hover) {
+  .article-figure:hover img {
+    transform: scale(1.025) translateY(-3px);
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+/* Figcaption: drifts up after reveal */
+.article-figure figcaption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  color: #5A5A5A;
+  line-height: 1.55;
+  margin-top: 0.6rem;
+  padding-left: 0.2rem;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.55s ease 0.85s, transform 0.55s ease 0.85s;
+}
+.article-figure.shutter-out figcaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .article-figure::after { display: none; }
+  .article-figure img { transform: none !important; transition: none !important; }
+  .article-figure figcaption { opacity: 1; transform: none; transition: none; }
+}
+
+/* ARTICLE FOOTER NAV */
+.article-footer-nav {
+  max-width: var(--max-prose);
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  padding-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.article-footer-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-decoration: none;
+  transition: color var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.article-footer-nav a:hover { color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+section[id], div[id] { scroll-margin-top: 72px; }
+
+
+/* NADPISY V ČLÁNKU */
+.article-hero h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); }
+.article-body > p:first-child::first-letter { font-family: 'Cinzel', serif; font-size: 3.7rem; line-height: 0.8; margin: 0.08em 0.12em 0 0; }
+.article-body h2 { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(2.1rem, 5vw, 2.9rem); line-height: 1.25; color: var(--red); margin: 4rem 0 1.4rem; }
+
+/* HROBY */
+.dvojica { position: relative; left: 50%; transform: translateX(-50%); width: min(860px, calc(100vw - 2rem)); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 2.8rem 0; }
+.dvojica .article-figure { margin: 0; }
+.dvojica .article-figure:last-child { margin-top: 3rem; }
+.dvojica .article-figure img, .samostatna img { max-height: none; object-fit: cover; }
+.samostatna { max-width: 520px; margin-inline: auto; }
+@media (max-width: 560px) { .dvojica { grid-template-columns: 1fr; } .dvojica .article-figure:last-child { margin-top: 0; } }
+</style>
+<link rel="alternate" hreflang="sk" href="https://www.mapaspomienok.sk/blog-den-v-martine.html">
+<link rel="alternate" hreflang="en" href="https://www.mapaspomienok.sk/en/blog-den-v-martine.html">
+<link rel="alternate" hreflang="x-default" href="https://www.mapaspomienok.sk/blog-den-v-martine.html">
+<link rel="canonical" href="https://www.mapaspomienok.sk/en/blog-den-v-martine.html">
+</head>
+<body class="ornaments-always">
+<div class="side-ornament side-ornament--left"  aria-hidden="true"></div>
+<div class="side-ornament side-ornament--right" aria-hidden="true"></div>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Map of Memories, home">
+    <picture>
+      <source srcset="../assets/logo-nav-v2.webp" type="image/webp">
+      <img src="../assets/logo-nav-v2.webp" alt="Mapa Spomienok" width="216" height="44" loading="eager" decoding="async">
+    </picture>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="nav-menu">
+    <li>
+      <a href="index.html#pribeh" id="nav-pribeh">Story ▾</a>
+      <div class="dropdown" id="dd-pribeh">
+        <span class="dropdown-label">Story</span>
+        <a href="anna-senselova.html">Anna Šenšelová</a>
+        <a href="anna-lockwoodova.html">Anna Lockwoodová</a>
+        <a href="lipa.html">Lipa</a>
+        <a href="lipa-sortiment.html">What Lipa sold</a>
+        <a href="zivena.html">Živena</a>
+      </div>
+    </li>
+    <li>
+      <a href="index.html#galeria-vysiviek" id="nav-galeria">Gallery ▾</a>
+      <div class="dropdown" id="dd-galeria">
+        <span class="dropdown-label">Gallery</span>
+        <a href="galeria-vysiviek.html">Anna Šenšelová's Embroidery Collection</a>
+        <a href="galeria-ludove.html">Other folk embroideries and garments</a>
+        <a href="galeria-babik.html">Folk costume dolls</a>
+      </div>
+    </li>
+    <li><a href="mapa-spomienok.html" id="nav-mapa">Embroidery Map</a></li>
+    <li><a href="blog.html" id="nav-blog">Blog</a></li>
+    <li><a href="spojme-sa.html" id="nav-spojme">Contact</a></li>
+    <li class="nav-lang-item"><a href="../blog-den-v-martine.html" lang="sk" hreflang="sk" class="nav-lang-link">SK · Slovenská verzia</a></li>
+  </ul>
+  <div class="lang-switch" aria-label="Language version">
+    <a href="../blog-den-v-martine.html" class="lang-link" lang="sk" hreflang="sk">SK</a>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <span class="lang-current" aria-current="true">EN</span>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="article-hero" id="main-content">
+  <div class="article-hero-inner">
+    <a href="blog.html" class="blog-back">← Back to blog</a>
+    <span class="article-category">Blog · Family history</span>
+    <h1>A day in Martin: samplers, letters and my ancestors' graves</h1>
+    <div class="article-meta">
+      <span>Anna Lockwoodová</span>
+      <span class="article-meta-dot"></span>
+      <span>December 2026</span>
+      <span class="article-meta-dot"></span>
+      <span>7 min read</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+
+  <p>I have to admit that I have given this website less of my time over the past six months. I had a difficult period behind me: I was out of a job, yet there was more than enough work at home, and the embroideries, Lipa and the search for my ancestors gradually slipped into the background. I originally wanted to collect your stories about your ancestors here, but after a while the project stopped making sense to me in that form.</p>
+
+  <p>Meanwhile, I keep meeting more and more women with a similar fate, who cannot find work after maternity leave or simply cannot return to the job they had. Perhaps that is why I see such strong parallels in the old articles of the magazine <em>Živena</em>, which I inherited from my grandparents and which discuss a woman's position in the household, her employment, the value of her work and her financial independence. In many ways I feel we are taking a step back to the times when the women of Živena were defending their rights, with the difference that today we lack unity and strong yet <strong>humble women leaders</strong>.</p>
+
+  <p>In recent weeks, however, something in me has come alive again. After half a year I finally made it to Martin, and I had a day there that I will probably never forget. I decided to write to you about it, even though I have almost no photographs from it, because some things simply cannot be photographed, only lived.</p>
+
+  <h2>The samplers Lipa's embroiderers worked from</h2>
+
+  <p>At the Slovak National Museum in Martin I was granted permission for personal research, and so I was able to look into the depository. Sadly, the rules of such research do not allow photographs, so as I looked through the embroideries I concentrated with all my strength on imprinting them in my memory. The experience was so powerful that I am sure they will stay there forever. I will try to describe it to you at least in words.</p>
+
+  <p>At the museum I reported to the curator, Ms Dudková, who took me to her office, which smelled of coffee and of that characteristic scent of old objects and rooms (a very pleasant one for me, a bit like when I walked into a shoe shop as a child and could not get enough of the smell of leather shoes). In front of me lay old cards with text and a small pile of embroidery samplers that had been used in the Lipa shop and that were sold to the museum in 1965 by my great-aunt Anna Šenšelová herself. They were pieces of long linen, some as much as a metre long, with perfectly embroidered bands five to seven centimetres wide, one below another, each from a different corner of Slovakia. They were stitched so precisely that with most of them I had trouble telling the right side from the reverse. The yellowed cards belonging to each piece revealed more about its origin and location.</p>
+
+  <p>Only then could I better imagine what it might have looked like in the Lipa shop. A customer looked through the sampler, pointed to the band of embroidery she liked, and an embroiderer then used it to make a bonnet, a collar or a tablecloth. This is how village ornaments found their way straight onto the fashionable blouses, waistcoats and dresses, or the fans, doilies and cushions, of middle-class women and their homes.</p>
+
+  <p>On the museum cards I found the same information every time: embroidered by Anna Šenšelová. My hands began to shake and a lump rose in my throat, because I suddenly knew I was holding something my great-aunt had embroidered with her own hands. Anna left no direct descendants, but she bore my name, came from my family, and so many things connect me with her that in that moment I felt as if I had touched her for a while.</p>
+
+  <p>Anna Šenšelová sold these samplers to the museum, and I have the feeling that since then perhaps only a few people have truly held them in their hands. I do not know this for certain, but the very idea that after all those years it was I who came to them, someone from our family, warms my heart.</p>
+
+  <div class="article-divider"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1 L7.5 4.5 L11 6 L7.5 7.5 L6 11 L4.5 7.5 L1 6 L4.5 4.5 Z" stroke="#D4AF37" stroke-width="0.7" fill="none"/></svg></div>
+
+  <p>After my research with Ms Dudková I could not resist a tour of the current exhibition, <em>Na parádu i na každý deň</em> (For Show and for Every Day). It was beautifully prepared and described. And once again a few embroidered fronts of men's shirts from the Lipa workshop caught my eye.</p>
+
+  <figure class="article-figure"><img src="../martin/muzeum-martin-m.webp" srcset="../martin/muzeum-martin-m.webp 560w, ../martin/muzeum-martin.webp 1080w" sizes="(max-width: 700px) 45vw, 620px" alt="The Slovak National Museum building in Martin" width="1080" height="681" loading="lazy" decoding="async"><figcaption>The Slovak National Museum in Martin. The poster for the exhibition Na parádu i na každý deň hangs above the entrance on the left.</figcaption></figure>
+
+  <h2>A signature in ink</h2>
+
+  <p>From the museum I went on to the archive. Most of what they had found for me were only minor pieces of correspondence, but among them lay original letters signed in ink by Elena Maróthy-Šoltésová, who managed Lipa at the time.</p>
+
+  <p>Looking at her signature, I felt the way I did when I stood in front of an original Van Gogh, trying to catch the trace of every bristle his brush had pressed into the canvas and to imagine what that moment looked like. I felt the very same tingling in my stomach now. For her it may have been an entirely ordinary signature under one of many letters, but it is something she truly wrote, with her own hand, and now I was holding it in mine. As I have been taking a greater interest in her work lately, I felt immense gratitude and a strange humility at being connected to her through her small ink signature on a letter addressed to Olga Horvathová.</p>
+
+  <h2>At the National Cemetery</h2>
+
+  <p>I did not want to leave Martin without stopping at the National Cemetery. I stood at the grave of my great-great-grandfather Štefan Šenšel and of Aunt Anna, and I also stopped at the nearby grave of my great-great-great-grandfather Ľudovít Izák, without whom our family would surely not have produced so many remarkable people.</p>
+
+  <div class="dvojica"><figure class="article-figure"><img src="../martin/hrob-senselovci-m.webp" srcset="../martin/hrob-senselovci-m.webp 560w, ../martin/hrob-senselovci.webp 1080w" sizes="(max-width: 700px) 45vw, 560px" alt="Gravestone of the Šenšel family with golden lettering" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>The Šenšel family grave, bearing the names of Štefan Šenšel and Aunt Anna.</figcaption></figure><figure class="article-figure"><img src="../martin/hrob-ludevit-izak-m.webp" srcset="../martin/hrob-ludevit-izak-m.webp 560w, ../martin/hrob-ludevit-izak.webp 1080w" sizes="(max-width: 700px) 45vw, 560px" alt="Stone grave marker inscribed Ľudevít Izák, ev. učiteľ" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>The grave of the Lutheran teacher Ľudovít Izák (1833 – 1929).</figcaption></figure></div>
+
+  <p>Nor could I leave without visiting the grave of Elena Maróthy-Šoltésová, whose signature I had held in my hands that day. She became close to me thanks to the volumes of the magazine <em>Živena</em> that I inherited from my grandparents and great-grandparents. When I then read her book <em>Moje deti</em> (My Children) and, as a mother of three myself, imagined what this woman must have gone through, she became an incredible role model for me. Visiting her resting place was therefore truly emotional, especially when I saw, carved on the gravestone beside her name, the name of Elenka Šoltésová and the years of her birth and death, which were far too close together.</p>
+
+  <figure class="article-figure samostatna"><img src="../martin/hrob-soltesova-m.webp" srcset="../martin/hrob-soltesova-m.webp 560w, ../martin/hrob-soltesova.webp 1080w" sizes="(max-width: 700px) 45vw, 560px" alt="White marble cross on the Šoltés family grave among trees" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>The grave of Elena Maróthy-Šoltésová (1855 – 1939) and her daughter Elenka (1876 – 1884).</figcaption></figure>
+
+  <p>At the end of the trip I could not resist a pleasant coffee with the folk costume collector Stanko Talapka, whom I now dare to call my friend. I am grateful for every one of his adventurous stories about the embroideries and costumes that have found their way to him.</p>
+
+  <h2>Why I keep writing</h2>
+
+  <p>I am not a historian, and I do not know every detail of Slovak history in the 19th and 20th centuries. I know it in fragments, exactly as my ancestors and their embroideries led me to it. For a long time I thought that this was precisely why I had no right to write about it, but this day in Martin showed me that the stories of our grandmothers and great-grandmothers need not only experts, but also someone who will search for them honestly and with their heart.</p>
+
+  <p>And so I keep searching. If you like, join me and let us search on together, here on the website or on Instagram at @mapa_spomienok.</p>
+
+  <p>And if you too have ever held something an ancestor left behind and felt the same tingling, write to me. I will be very glad to read your story and share it.</p>
+
+</article>
+
+<nav class="article-footer-nav" aria-label="Article navigation">
+  <a href="blog.html">← All articles</a>
+  <a href="anna-lockwoodova.html">About the author →</a>
+</nav>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-col-title">Story</p>
+      <ul class="footer-links">
+        <li><a href="anna-senselova.html">Anna Šenšelová</a></li>
+        <li><a href="anna-lockwoodova.html">Anna Lockwoodová</a></li>
+        <li><a href="lipa.html">Lipa</a></li>
+        <li><a href="zivena.html">Živena</a></li>
+      </ul>
+    </div>
+    <div class="footer-col-center">
+      <div class="footer-name">Anna Šenšelová</div>
+      <svg viewBox="0 0 180 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:180px; display:block; margin:0 auto 0.8rem; opacity:0.3;">
+        <line x1="0" y1="15" x2="180" y2="15" stroke="#D4AF37" stroke-width="0.7"/>
+        <circle cx="90" cy="15" r="5" fill="none" stroke="#D4AF37" stroke-width="1"/>
+        <circle cx="60" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="120" cy="15" r="2.5" fill="#C41E3A" opacity="0.8"/>
+        <circle cx="30" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+        <circle cx="150" cy="15" r="2" fill="#D4AF37" opacity="0.6"/>
+      </svg>
+      <p class="footer-tagline">Created with love and respect for past generations.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61589073868829" target="_blank" rel="noopener noreferrer" aria-label="Map of Memories on Facebook">Facebook</a>
+        <span class="footer-social-sep">·</span>
+        <a href="https://www.instagram.com/mapa_spomienok?utm_source=qr&igsh=MWNubXJqazdpeGR6ZA==" target="_blank" rel="noopener noreferrer" aria-label="Map of Memories on Instagram">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Gallery &amp; Map</p>
+      <ul class="footer-links">
+        <li><a href="galeria-vysiviek.html">Embroidery Collection</a></li>
+        <li><a href="galeria-ludove.html">Folk Embroideries &amp; Dress</a></li>
+        <li><a href="galeria-babik.html">Folk costume dolls</a></li>
+        <li><a href="mapa-spomienok.html">Embroidery Map</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="spojme-sa.html">Get in touch</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:inherit;opacity:0.7;text-decoration:none;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">senselovaanna@gmail.com</a></p>
+  <p style="margin-top:0.5rem;"><button class="footer-gdpr-link" onclick="document.getElementById('gdpr-modal').classList.add('open')">Privacy policy</button></p>
+  <p class="footer-disclaimer">The collection of embroideries, dolls and the estate of the Šenšel family is not my personal property. It is the heritage of the entire family. Embroideries, dolls and folk costumes are not for sale.</p>
+</footer>
+
+<script>
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('nav-menu');
+    if (!hamburger || !navMenu) return;
+    function isMobile() { return window.innerWidth <= 768; }
+    function closeAllDropdowns() { navMenu.querySelectorAll('.dropdown').forEach(function(d) { d.classList.remove('open','dropdown-open'); }); }
+    function closeMenu() { navMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); closeAllDropdowns(); }
+    hamburger.addEventListener('click', function() { var isOpen = navMenu.classList.toggle('open'); hamburger.classList.toggle('open', isOpen); hamburger.setAttribute('aria-expanded', String(isOpen)); });
+    navMenu.querySelectorAll('li > a').forEach(function(link) {
+      link.addEventListener('click', function(e) { var li = this.closest('li'); var dd = li.querySelector('.dropdown'); if (dd && isMobile()) { e.preventDefault(); dd.classList.toggle('open'); navMenu.querySelectorAll('.dropdown.open').forEach(function(d) { if (d !== dd) d.classList.remove('open'); }); } else if (!dd) { closeMenu(); } });
+    });
+    navMenu.querySelectorAll('.dropdown a').forEach(function(a) { a.addEventListener('click', function() { closeMenu(); }); });
+    navMenu.querySelectorAll('li').forEach(function(li) { var dd = li.querySelector('.dropdown'); if (!dd) return; var timer; li.addEventListener('mouseenter', function() { if (isMobile()) return; clearTimeout(timer); dd.classList.add('dropdown-open'); }); li.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); dd.addEventListener('mouseenter', function() { clearTimeout(timer); }); dd.addEventListener('mouseleave', function() { if (isMobile()) return; timer = setTimeout(function() { dd.classList.remove('dropdown-open'); }, 140); }); });
+    document.addEventListener('click', function(e) { if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu(); });
+    window.addEventListener('resize', function() { if (!isMobile()) { closeMenu(); closeAllDropdowns(); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    navMenu.querySelectorAll('a[href]').forEach(function(a) { var href = a.getAttribute('href').split('#')[0].split('/').pop(); if (href === path) a.classList.add('active'); });
+  })();
+
+  document.addEventListener('click', function(e) {
+    if (e.defaultPrevented) return;
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || link.target === '_blank') return;
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(function() { window.location.href = href; }, 340);
+  });
+  window.addEventListener('pageshow', function(e) { if (e.persisted) { document.body.classList.remove('page-leaving'); } });
+
+
+  (function() {
+    var bar = document.getElementById('readingProgress');
+    if (!bar) return;
+    function upd() { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h > 0 ? Math.min(window.scrollY/h*100,100) : 0) + '%'; }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  })();
+</script>
+
+<!-- GDPR Modal -->
+<div class="gdpr-overlay" id="gdpr-modal" role="dialog" aria-modal="true" aria-labelledby="gdpr-title">
+  <div class="gdpr-box">
+    <button class="gdpr-close" onclick="document.getElementById('gdpr-modal').classList.remove('open')" aria-label="Close">✕</button>
+    <h2 id="gdpr-title">Privacy Policy</h2>
+    <p><strong>Website operator:</strong> Anna Lockwoodová · <a href="mailto:senselovaanna@gmail.com" style="color:var(--red);">senselovaanna@gmail.com</a></p>
+    <p>This is a non-commercial informational website created in my free time. No commercial obligations arise from it.</p>
+    <p><strong>Contact form:</strong> If you write to me via the contact form, I process the following data: your name, email address and message text. These are used solely to reply to you. Messages are processed by Formspree, Inc. (USA) as a technical processor. Data is not used for any other purpose and will be deleted after our correspondence is concluded.</p>
+    <p><strong>Newsletter:</strong> If you subscribe to the newsletter, I store your email address solely to send you updates about this website. You may unsubscribe at any time by writing to senselovaanna@gmail.com. Email addresses are processed via Formspree, Inc. (USA).</p>
+    <p><strong>Your rights:</strong> You have the right to request access to your data, its correction or deletion. Simply write to the email address above.</p>
+    <p><strong>Cookies:</strong> I measure visits with Google Analytics (Google Ireland Limited), but only with your consent. Until you accept in the banner, Google Analytics is not loaded at all and sets no cookies. If you accept, the cookies _ga and _ga_9CQBEXP5LQ are stored for up to two years and Google processes data about your visit, such as the pages viewed, device type and approximate location. The data is not used for advertising. It may be transferred to Google LLC in the USA, which is certified under the EU-US Data Privacy Framework. The legal basis is your consent, which you can change or withdraw at any time here: <button type="button" class="footer-gdpr-link" style="color:var(--red);text-decoration:underline;" onclick="mapaCookieSettings()">Cookie settings</button>. Your choice is saved in your browser storage. Forms are processed by Formspree, which may use technical cookies necessary for the operation of its service. Fonts are hosted directly on this server.</p>
+  </div>
+</div>
+<script>
+  document.getElementById('gdpr-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('gdpr-modal').classList.remove('open'); });
+</script>
+<script>
+  /* Figure shutter reveal — fires once per figure as it enters the viewport */
+  (function () {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    var figures = document.querySelectorAll('.article-figure');
+    if (!figures.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var fig = entry.target;
+        io.unobserve(fig);
+
+        /* Phase 1 — shutter sweeps in (red-gold overlay covers image) */
+        fig.classList.add('shutter-in');
+
+        /* Phase 2 — shutter sweeps out (image revealed underneath) */
+        setTimeout(function () {
+          fig.classList.add('shutter-out');
+        }, 560);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+
+    figures.forEach(function (fig) { io.observe(fig); });
+  }());
+</script>
+<script src="../cookie-consent.js"></script>
+</body>
+</html>
