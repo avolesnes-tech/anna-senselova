@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /404.html
 
-Sitemap: https://mapaspomienok.sk/sitemap.xml
+Sitemap: https://www.mapaspomienok.sk/sitemap.xml
