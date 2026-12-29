@@ -622,6 +622,46 @@ h1 {
 /* scroll-margin-top for anchored sections */
 section[id], div[id] { scroll-margin-top: 72px; }
 
+
+/* Odkaz na médiá */
+.podcast-teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--gold-dark);
+  transition: color var(--transition-base);
+}
+.podcast-teaser:hover { color: var(--red); }
+.podcast-teaser:hover .podcast-teaser-arrow { transform: translateX(4px); }
+
+.podcast-teaser-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  transition: background var(--transition-base);
+}
+.podcast-teaser:hover .podcast-teaser-icon { background: var(--ink); }
+.podcast-teaser-icon svg {
+  width: 13px;
+  height: 13px;
+  fill: #fff;
+}
+.podcast-teaser-arrow {
+  display: inline-block;
+  transition: transform var(--transition-base);
+  font-style: normal;
+  opacity: 0.6;
+}
 </style>
 <link rel="alternate" hreflang="sk" href="https://www.mapaspomienok.sk/anna-lockwoodova.html">
 <link rel="alternate" hreflang="en" href="https://www.mapaspomienok.sk/en/anna-lockwoodova.html">
@@ -760,6 +800,13 @@ section[id], div[id] { scroll-margin-top: 72px; }
         <p class="reveal">In the end I told myself it was time to take my fate into my own hands. I began teaching myself web design with the help of AI, and I saw it as the perfect chance to give form to everything I had gathered during my search, and to try something new at the same time. This way, at least in some small measure, I can help ensure that the work of our ancestors is not forgotten.</p>
         <p class="reveal">Once I set myself the goal of building this site, my detective work picked up a whole new pace. At 38, I came to know my twice-removed cousin <em>Ján Juráš</em>, a deeply well-read and wonderfully passionate man who has been a source of help from the very first moment. I also found my way to Oľga Kapustová, my third cousin, and I very much hope this is only the beginning.</p>
         <p class="pribeh-signature reveal">I believe that knowing your own past is one of the most enriching things you can do. It is like finding a missing piece of a puzzle that has always been part of you, because every generation before us planted something in the next, and so we are all bound together by a single thread, even when we have no idea it is there.</p>
+        <a href="https://my.sme.sk/liptov/c/v-pivnici-po-starkych-nasla-dve-igelitky-s-rodinnym-pokladom" target="_blank" rel="noopener" class="podcast-teaser">
+          <span class="podcast-teaser-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1zm2 4v3h9V8H6zm0 5v2h9v-2H6zm0 4v2h7v-2H6z" fill-rule="evenodd"/></svg>
+          </span>
+          <span class="podcast-teaser-text">My story also appeared on the My Liptov news site (in Slovak)</span>
+          <span class="podcast-teaser-arrow">→</span>
+        </a>
       </div>
     </div>
     <div class="knihy-sticky">

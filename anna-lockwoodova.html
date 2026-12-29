@@ -683,6 +683,46 @@ h1 {
 /* ── scroll-margin-top pre zakotvené sekcie ── */
 section[id], div[id] { scroll-margin-top: 72px; }
 
+
+/* Odkaz na médiá */
+.podcast-teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--gold-dark);
+  transition: color var(--transition-base);
+}
+.podcast-teaser:hover { color: var(--red); }
+.podcast-teaser:hover .podcast-teaser-arrow { transform: translateX(4px); }
+
+.podcast-teaser-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  transition: background var(--transition-base);
+}
+.podcast-teaser:hover .podcast-teaser-icon { background: var(--ink); }
+.podcast-teaser-icon svg {
+  width: 13px;
+  height: 13px;
+  fill: #fff;
+}
+.podcast-teaser-arrow {
+  display: inline-block;
+  transition: transform var(--transition-base);
+  font-style: normal;
+  opacity: 0.6;
+}
 </style>
 <link rel="alternate" hreflang="sk" href="https://www.mapaspomienok.sk/anna-lockwoodova.html">
 <link rel="alternate" hreflang="en" href="https://www.mapaspomienok.sk/en/anna-lockwoodova.html">
@@ -821,6 +861,13 @@ section[id], div[id] { scroll-margin-top: 72px; }
         <p class="reveal">Nakoniec som si povedala, že musím vziať osud do vlastných rúk, a začala som sa venovať samoštúdiu webdizajnu pomocou AI. Videla som v tom ideálnu príležitosť zhmotniť všetky informácie, ktoré som nadobudla počas môjho pátrania, a zároveň testovať moje nové zručnosti. Takto sa aspoň malým kúskom pričiním o to, aby sa na prácu našich predkov nezabudlo.</p>
 <p class="reveal">Keď som si dala za cieľ vytvoriť túto stránku, moja detektívna činnosť ešte nabrala na obrátkach. Vo svojich 38 rokoch som sa spoznala s mojím dvojstupňovým ujom <strong>Jánom Jurášom</strong> – veľmi rozhľadeným a zanieteným človekom, pomocníkom od prvého stretnutia. Spojila som sa aj s pani <strong>Oľgou Kapustovou</strong>, mojou sesternicou z tretieho kolena, a dúfam, že tu ešte nekončíme.</p>
         <p class="pribeh-signature reveal">Verím, že poznanie vlastnej minulosti je absolútne obohacujúci zážitok; je to ako chýbajúci dielik puzzle v našom vnútri, pretože každá generácia pred nami do nás vštepila niečo, čo tá ďalšia zachovala. A tak sme prepojení jednou niťou, hoci o tom na prvý pohľad nevieme.</p>
+        <a href="https://my.sme.sk/liptov/c/v-pivnici-po-starkych-nasla-dve-igelitky-s-rodinnym-pokladom" target="_blank" rel="noopener" class="podcast-teaser">
+          <span class="podcast-teaser-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1zm2 4v3h9V8H6zm0 5v2h9v-2H6zm0 4v2h7v-2H6z" fill-rule="evenodd"/></svg>
+          </span>
+          <span class="podcast-teaser-text">Môj príbeh si môžete prečítať aj na portáli My Liptov</span>
+          <span class="podcast-teaser-arrow">→</span>
+        </a>
       </div>
     </div>
     <div class="knihy-sticky">
